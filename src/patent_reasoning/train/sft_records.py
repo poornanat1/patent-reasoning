@@ -47,6 +47,17 @@ def target(example: Example) -> tuple[ModelOutput | None, str | None]:
     return t, None
 
 
+def oversample(recs: list[dict], weights: dict[str, int]) -> list[dict]:
+    """Repeat each record whose decision includes a weighted class: ``weights[c]`` copies in
+    all, taking the largest weight when a record has several. Classes not in ``weights``
+    keep one copy. The caller shuffles, so the copies are spread through training."""
+    out = []
+    for r in recs:
+        copies = max((weights.get(c, 1) for c in r["decision"].split("+")), default=1)
+        out.extend([r] * copies)
+    return out
+
+
 def records(
     examples: Iterable[Example],
     render: Callable[[list[dict[str, str]]], str],

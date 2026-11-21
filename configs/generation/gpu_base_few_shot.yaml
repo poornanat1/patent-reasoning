@@ -18,7 +18,7 @@ params:
     quantization: null  # bf16; vLLM no longer loads bitsandbytes NF4
     max_model_len: 32768  # Qwen3-8B native context; some OOD prompts exceed 16k
     batch_size: 256
-    max_new_tokens: 1024
+    max_new_tokens: 3072  # past the explanation cap, so a citation loop ends there and still parses
     constrained: true
   prompt:
     shots:

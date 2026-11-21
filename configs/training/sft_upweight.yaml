@@ -1,0 +1,40 @@
+# Experiment D, ablation: sft.yaml with one change. Training records whose decision includes
+# 101 or 112 appear twice (data.oversample), and the run keeps sft.yaml's 1,760 optimizer
+# steps (train.max_steps), so it differs in the data mix only, not in compute. Evaluated
+# with configs/generation/gpu_sft_upweight.yaml.
+name: sft-upweight
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  data:
+    splits_dir: data/processed/splits
+    max_tokens: 4096  # prompt + target; longer examples are excluded, not truncated
+    eval_examples: 300  # validation records for the eval loss, after the same filters
+    oversample: {"101": 2, "112": 2}  # copies of each record whose decision includes the class
+  train:
+    epochs: 2
+    max_steps: 1760  # the step count of sft.yaml's 2 epochs; overrides epochs
+    learning_rate: 2.0e-4
+    lr_scheduler: cosine
+    warmup_ratio: 0.03
+    per_device_batch_size: 4
+    gradient_accumulation_steps: 4  # effective batch 16
+    gradient_checkpointing: true
+    logging_steps: 10
+    eval_steps: 100
+    save_steps: 100
+    save_total_limit: 4
+  out_dir: checkpoints/sft_upweight

@@ -79,6 +79,16 @@ python scripts/generate.py configs/generation/gpu_base_zero_shot.yaml --split va
 python scripts/train_sft.py configs/training/sft.yaml --max-steps 20 --out-dir checkpoints/sft-smoke
 python scripts/train_sft.py configs/training/sft.yaml                               # -> checkpoints/sft/final
 python scripts/generate.py configs/generation/gpu_sft.yaml --split val               # the adapter on bf16
+python scripts/sample_decisions.py configs/generation/gpu_sft.yaml --split val --n 16  # for decision thresholds
+scripts/run_sft_ablation.sh                                                          # baselines, both SFT adapters, the oversampling ablation
+```
+
+Scoring and thresholds run anywhere once the generations are copied back:
+
+```bash
+uv run python scripts/score.py configs/generation/gpu_sft.yaml --split val --compare configs/generation/gpu_base_zero_shot.yaml
+uv run python scripts/tune_thresholds.py fit configs/generation/gpu_sft.yaml --split val --out docs/results/sft_thresholds.json
+uv run python scripts/tune_thresholds.py apply configs/generation/gpu_sft.yaml --split test --thresholds docs/results/sft_thresholds.json
 ```
 
 ## Experiment tracking

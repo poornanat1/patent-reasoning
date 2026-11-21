@@ -50,3 +50,15 @@ def test_an_allowance_without_reasons_keeps_an_empty_explanation():
 def test_examples_over_the_token_budget_are_excluded_not_truncated():
     out, excluded = _records([_example("rejection_102.json")], max_tokens=10)
     assert out == [] and excluded == {"over_max_tokens": 1}
+
+
+def test_oversample_repeats_records_with_a_weighted_class_by_the_largest_weight():
+    from patent_reasoning.train.sft_records import oversample
+
+    recs = [{"decision": d} for d in ("no_rejection", "101", "103+112", "101+112", "102")]
+    out = oversample(recs, {"101": 2, "112": 3})
+    assert [r["decision"] for r in out].count("no_rejection") == 1
+    assert [r["decision"] for r in out].count("101") == 2
+    assert [r["decision"] for r in out].count("103+112") == 3
+    assert [r["decision"] for r in out].count("101+112") == 3
+    assert oversample(recs, {}) == recs

@@ -6,8 +6,12 @@ Checkpoints go to ``<out_dir>/checkpoint-*`` (resumable with --resume), the fina
 to ``<out_dir>/final``, and the record counts to ``<out_dir>/data_summary.json``. Runs on
 CUDA (bitsandbytes).
 
+With ``data.oversample`` ({class: copies}), records with those classes are repeated before
+shuffling (``sft_records.oversample``). ``train.max_steps`` fixes the optimizer step budget,
+so an ablation that changes the data mix can keep the compute of the run it is compared with.
+
 Usage: python scripts/train_sft.py configs/training/sft.yaml [--max-steps N] [--resume]
-       [--out-dir DIR]   (--max-steps for a smoke test)
+       [--out-dir DIR]   (--max-steps for a smoke test; overrides train.max_steps)
 """
 
 import argparse
@@ -20,7 +24,7 @@ import mlflow
 from patent_reasoning.config import load_config
 from patent_reasoning.schema import Example
 from patent_reasoning.tracking import start_run
-from patent_reasoning.train.sft_records import records
+from patent_reasoning.train.sft_records import oversample, records
 
 
 def load_split(splits_dir: str, split: str) -> list[Example]:
@@ -31,7 +35,7 @@ def load_split(splits_dir: str, split: str) -> list[Example]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
-    parser.add_argument("--max-steps", type=int, default=-1)
+    parser.add_argument("--max-steps", type=int)
     parser.add_argument("--resume", action="store_true", help="from the last checkpoint")
     parser.add_argument("--out-dir", help="overrides the config's out_dir")
     args = parser.parse_args()
@@ -40,6 +44,7 @@ def main() -> None:
     m, lora, d, t = p["model"], p["lora"], p["data"], p["train"]
     out_dir = Path(args.out_dir or p["out_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
+    max_steps = args.max_steps if args.max_steps is not None else t.get("max_steps", -1)
 
     import torch
     from datasets import Dataset
@@ -64,6 +69,13 @@ def main() -> None:
         built[split] = recs
         summary[split] = {"records": len(recs), "excluded": dict(excluded),
                           "decisions": dict(Counter(r["decision"] for r in recs))}  # fmt: skip
+    if weights := d.get("oversample"):
+        built["train"] = oversample(built["train"], {str(k): v for k, v in weights.items()})
+        summary["train"]["oversampled"] = {
+            "weights": weights,
+            "records": len(built["train"]),
+            "decisions": dict(Counter(r["decision"] for r in built["train"])),
+        }
     summary["val"]["used_for_eval_loss"] = min(d["eval_examples"], len(built["val"]))
     (out_dir / "data_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), flush=True)
@@ -85,7 +97,7 @@ def main() -> None:
     )  # fmt: skip
     config = SFTConfig(
         output_dir=str(out_dir), seed=cfg.seed, num_train_epochs=t["epochs"],
-        max_steps=args.max_steps, learning_rate=t["learning_rate"],
+        max_steps=max_steps, learning_rate=t["learning_rate"],
         lr_scheduler_type=t["lr_scheduler"], warmup_steps=t["warmup_ratio"],  # a ratio below 1
         per_device_train_batch_size=t["per_device_batch_size"],
         per_device_eval_batch_size=t["per_device_batch_size"],
@@ -118,7 +130,7 @@ def main() -> None:
     assert tokenizer.decode(on).rstrip().endswith(tokenizer.eos_token), "target must end with eos"
 
     with start_run(cfg, run_name=f"{cfg.name}-train"):
-        mlflow.set_tags({"stage": "train", "max_steps": str(args.max_steps)})
+        mlflow.set_tags({"stage": "train", "max_steps": str(max_steps)})
         mlflow.log_dict(summary, "data_summary.json")
         mlflow.log_dict(masking, "masking_check.json")
         trainer.train(resume_from_checkpoint=args.resume or None)
