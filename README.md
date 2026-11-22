@@ -14,15 +14,18 @@ The dataset has about 25,000 claims from real office actions, split by patent fa
 
 ## Results so far
 
-Validation macro-F1 over the five decision classes:
+Macro-F1 over the five decision classes:
 
-| Qwen3-8B | Macro-F1 (val) |
-| --- | --- |
-| Zero-shot | 0.241 |
-| Few-shot | 0.248 |
-| QLoRA SFT | 0.455 |
+| Qwen3-8B | Validation | Test | OOD test |
+| --- | --- | --- | --- |
+| Zero-shot | 0.237 | 0.270 | 0.165 |
+| Few-shot | 0.250 | 0.260 | 0.158 |
+| QLoRA SFT | 0.456 | 0.463 | 0.357 |
+| QLoRA SFT, with decision thresholds | 0.544 | 0.507 | 0.440 |
 
-Fine-tuning nearly doubles the score of the frozen model. It cuts false allowances from 27% to 10%, and it learns to predict 112. Its main remaining errors are calling a 102 a 103 and missing 101. DPO is next.
+Fine-tuning nearly doubles the score of the frozen model, on held-out test and on the out-of-distribution set. It cuts false allowances on test from 22% to 10%. Its main remaining errors are mixing up 102 and 103, missing 112, and 101. Oversampling the rare grounds did not help once thresholds were applied. DPO is next.
+
+The validation score with thresholds is cross-validated. On test and OOD, the thresholds were fitted on validation and applied unchanged.
 
 ## More
 

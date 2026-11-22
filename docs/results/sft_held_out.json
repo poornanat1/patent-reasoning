@@ -1,0 +1,479 @@
+{
+  "adapter": "checkpoints/sft/final",
+  "thresholds": "docs/results/sft_thresholds.json",
+  "splits": {
+    "test": {
+      "thresholded": {
+        "split": "test",
+        "examples": 1627,
+        "greedy_macro_f1": 0.4632,
+        "applied": {
+          "label": "saved thresholds",
+          "macro_f1": 0.5074,
+          "macro_f1_ci95": [
+            0.4596,
+            0.548
+          ],
+          "per_class_f1": {
+            "no_rejection": 0.6652,
+            "102": 0.5686,
+            "103": 0.6898,
+            "112": 0.3344,
+            "101": 0.2791
+          },
+          "vs_greedy": {
+            "difference": 0.0442,
+            "ci95": [
+              -0.0109,
+              0.0902
+            ],
+            "b_better_share": 0.948
+          }
+        },
+        "thresholds": {
+          "102": 0.3125,
+          "103": 0.3125,
+          "112": 0.375,
+          "101": 0.125
+        }
+      },
+      "greedy": {
+        "examples": 1627,
+        "macro_f1": 0.4632,
+        "exact_match": 0.5587,
+        "false_rejection_rate": 0.3552,
+        "false_allowance_rate": 0.1028,
+        "unreadable_rate": 0.0006,
+        "per_class": {
+          "no_rejection": {
+            "support": 518,
+            "predicted": 447,
+            "precision": 0.745,
+            "recall": 0.6429,
+            "f1": 0.6902
+          },
+          "102": {
+            "support": 401,
+            "predicted": 486,
+            "precision": 0.4671,
+            "recall": 0.5661,
+            "f1": 0.5118
+          },
+          "103": {
+            "support": 549,
+            "predicted": 616,
+            "precision": 0.5974,
+            "recall": 0.6703,
+            "f1": 0.6318
+          },
+          "112": {
+            "support": 213,
+            "predicted": 81,
+            "precision": 0.642,
+            "recall": 0.2441,
+            "f1": 0.3537
+          },
+          "101": {
+            "support": 95,
+            "predicted": 14,
+            "precision": 0.5,
+            "recall": 0.0737,
+            "f1": 0.1284
+          }
+        },
+        "macro_f1_ci95": [
+          0.398,
+          0.527
+        ]
+      },
+      "validity": {
+        "valid_rate": 0.9994,
+        "truncated_rate": 0.0,
+        "errors": {
+          "json": 1
+        }
+      },
+      "faithfulness": {
+        "citation_existence": 0.9989,
+        "invalid_passage_rate": 0.0011,
+        "invalid_reference_rate": 0.0023,
+        "citation_precision": 0.8886,
+        "unsupported_assertion_rate": 0.0014,
+        "art_rejection_without_citation_rate": 0.0018,
+        "support_overclaim_rate": 0.0018,
+        "examiner_pin_recall": 0.4053,
+        "examiner_pin_precision": 0.3769,
+        "counts": {
+          "readable": 1626,
+          "references_cited": 1754,
+          "documents_cited": 1412,
+          "passages_cited": 1850,
+          "passages_supporting": 1644,
+          "limitations_disclosed": 1412,
+          "art_rejections": 1100,
+          "supported_claimed": 1100,
+          "examiner_pinned_limitations": 1214,
+          "examiner_pinned_disclosed": 1138,
+          "examiner_pinned_hit": 492,
+          "examiner_pinned_model_passages": 1499,
+          "examiner_pinned_model_passages_in_examiner": 565,
+          "passages_missing": 2,
+          "disclosed_without_valid_passage": 2,
+          "art_rejections_without_valid_passage": 2,
+          "supported_overclaimed": 2,
+          "references_missing": 4
+        }
+      },
+      "vs_zero_shot": {
+        "difference": 0.1931,
+        "ci95": [
+          0.1257,
+          0.2595
+        ],
+        "b_better_share": 1.0
+      },
+      "vs_few_shot": {
+        "difference": 0.2037,
+        "ci95": [
+          0.1388,
+          0.2651
+        ],
+        "b_better_share": 1.0
+      },
+      "gpu_base_zero_shot": {
+        "examples": 1627,
+        "macro_f1": 0.2701,
+        "exact_match": 0.3927,
+        "false_rejection_rate": 0.444,
+        "false_allowance_rate": 0.2218,
+        "unreadable_rate": 0.0006,
+        "per_class": {
+          "no_rejection": {
+            "support": 518,
+            "predicted": 533,
+            "precision": 0.5385,
+            "recall": 0.5541,
+            "f1": 0.5461
+          },
+          "102": {
+            "support": 401,
+            "predicted": 407,
+            "precision": 0.3686,
+            "recall": 0.3741,
+            "f1": 0.3713
+          },
+          "103": {
+            "support": 549,
+            "predicted": 684,
+            "precision": 0.3904,
+            "recall": 0.4863,
+            "f1": 0.4331
+          },
+          "112": {
+            "support": 213,
+            "predicted": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 95,
+            "predicted": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.2467,
+          0.292
+        ]
+      },
+      "gpu_base_few_shot": {
+        "examples": 1627,
+        "macro_f1": 0.2595,
+        "exact_match": 0.3921,
+        "false_rejection_rate": 0.3707,
+        "false_allowance_rate": 0.294,
+        "unreadable_rate": 0.0006,
+        "per_class": {
+          "no_rejection": {
+            "support": 518,
+            "predicted": 651,
+            "precision": 0.4992,
+            "recall": 0.6274,
+            "f1": 0.556
+          },
+          "102": {
+            "support": 401,
+            "predicted": 702,
+            "precision": 0.3519,
+            "recall": 0.616,
+            "f1": 0.4479
+          },
+          "103": {
+            "support": 549,
+            "predicted": 271,
+            "precision": 0.4133,
+            "recall": 0.204,
+            "f1": 0.2732
+          },
+          "112": {
+            "support": 213,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 95,
+            "predicted": 2,
+            "precision": 0.5,
+            "recall": 0.0105,
+            "f1": 0.0206
+          }
+        },
+        "macro_f1_ci95": [
+          0.2354,
+          0.2825
+        ]
+      }
+    },
+    "ood_test": {
+      "thresholded": {
+        "split": "ood_test",
+        "examples": 1194,
+        "greedy_macro_f1": 0.3574,
+        "applied": {
+          "label": "saved thresholds",
+          "macro_f1": 0.44,
+          "macro_f1_ci95": [
+            0.3975,
+            0.4823
+          ],
+          "per_class_f1": {
+            "no_rejection": 0.3965,
+            "102": 0.4637,
+            "103": 0.6335,
+            "112": 0.6255,
+            "101": 0.0806
+          },
+          "vs_greedy": {
+            "difference": 0.0826,
+            "ci95": [
+              0.0493,
+              0.1156
+            ],
+            "b_better_share": 1.0
+          }
+        },
+        "thresholds": {
+          "102": 0.3125,
+          "103": 0.3125,
+          "112": 0.375,
+          "101": 0.125
+        }
+      },
+      "greedy": {
+        "examples": 1194,
+        "macro_f1": 0.3574,
+        "exact_match": 0.4405,
+        "false_rejection_rate": 0.3966,
+        "false_allowance_rate": 0.2942,
+        "unreadable_rate": 0.0,
+        "per_class": {
+          "no_rejection": {
+            "support": 232,
+            "predicted": 423,
+            "precision": 0.331,
+            "recall": 0.6034,
+            "f1": 0.4275
+          },
+          "102": {
+            "support": 126,
+            "predicted": 335,
+            "precision": 0.2866,
+            "recall": 0.7619,
+            "f1": 0.4165
+          },
+          "103": {
+            "support": 218,
+            "predicted": 119,
+            "precision": 0.5294,
+            "recall": 0.289,
+            "f1": 0.3739
+          },
+          "112": {
+            "support": 690,
+            "predicted": 322,
+            "precision": 0.8944,
+            "recall": 0.4174,
+            "f1": 0.5692
+          },
+          "101": {
+            "support": 18,
+            "predicted": 6,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.3128,
+          0.4035
+        ]
+      },
+      "validity": {
+        "valid_rate": 1.0,
+        "truncated_rate": 0.0,
+        "errors": {}
+      },
+      "faithfulness": {
+        "citation_existence": 0.996,
+        "invalid_passage_rate": 0.004,
+        "invalid_reference_rate": 0.0068,
+        "citation_precision": 0.9328,
+        "unsupported_assertion_rate": 0.0056,
+        "art_rejection_without_citation_rate": 0.0066,
+        "support_overclaim_rate": 0.0066,
+        "examiner_pin_recall": 0.4278,
+        "examiner_pin_precision": 0.422,
+        "counts": {
+          "readable": 1194,
+          "references_cited": 589,
+          "documents_cited": 540,
+          "passages_cited": 744,
+          "passages_supporting": 694,
+          "limitations_disclosed": 540,
+          "art_rejections": 452,
+          "supported_claimed": 452,
+          "examiner_pinned_limitations": 374,
+          "examiner_pinned_disclosed": 332,
+          "examiner_pinned_model_passages": 436,
+          "examiner_pinned_hit": 160,
+          "examiner_pinned_model_passages_in_examiner": 184,
+          "references_missing": 4,
+          "documents_missing": 3,
+          "passages_missing": 3,
+          "disclosed_without_valid_passage": 3,
+          "art_rejections_without_valid_passage": 3,
+          "supported_overclaimed": 3
+        }
+      },
+      "vs_zero_shot": {
+        "difference": 0.1927,
+        "ci95": [
+          0.1529,
+          0.2378
+        ],
+        "b_better_share": 1.0
+      },
+      "vs_few_shot": {
+        "difference": 0.1997,
+        "ci95": [
+          0.162,
+          0.2403
+        ],
+        "b_better_share": 1.0
+      },
+      "gpu_base_zero_shot": {
+        "examples": 1194,
+        "macro_f1": 0.1647,
+        "exact_match": 0.1642,
+        "false_rejection_rate": 0.5388,
+        "false_allowance_rate": 0.4875,
+        "unreadable_rate": 0.0025,
+        "per_class": {
+          "no_rejection": {
+            "support": 232,
+            "predicted": 574,
+            "precision": 0.1829,
+            "recall": 0.4526,
+            "f1": 0.2605
+          },
+          "102": {
+            "support": 126,
+            "predicted": 295,
+            "precision": 0.2136,
+            "recall": 0.5,
+            "f1": 0.2993
+          },
+          "103": {
+            "support": 218,
+            "predicted": 321,
+            "precision": 0.2212,
+            "recall": 0.3257,
+            "f1": 0.2635
+          },
+          "112": {
+            "support": 690,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 18,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.1348,
+          0.1894
+        ]
+      },
+      "gpu_base_few_shot": {
+        "examples": 1194,
+        "macro_f1": 0.1577,
+        "exact_match": 0.1826,
+        "false_rejection_rate": 0.4353,
+        "false_allowance_rate": 0.5322,
+        "unreadable_rate": 0.0008,
+        "per_class": {
+          "no_rejection": {
+            "support": 232,
+            "predicted": 642,
+            "precision": 0.2025,
+            "recall": 0.5603,
+            "f1": 0.2975
+          },
+          "102": {
+            "support": 126,
+            "predicted": 412,
+            "precision": 0.2184,
+            "recall": 0.7143,
+            "f1": 0.3346
+          },
+          "103": {
+            "support": 218,
+            "predicted": 115,
+            "precision": 0.1652,
+            "recall": 0.0872,
+            "f1": 0.1141
+          },
+          "112": {
+            "support": 690,
+            "predicted": 17,
+            "precision": 0.8824,
+            "recall": 0.0217,
+            "f1": 0.0424
+          },
+          "101": {
+            "support": 18,
+            "predicted": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.1297,
+          0.1828
+        ]
+      }
+    }
+  }
+}

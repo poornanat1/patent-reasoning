@@ -89,6 +89,7 @@ Scoring and thresholds run anywhere once the generations are copied back:
 uv run python scripts/score.py configs/generation/gpu_sft.yaml --split val --compare configs/generation/gpu_base_zero_shot.yaml
 uv run python scripts/tune_thresholds.py fit configs/generation/gpu_sft.yaml --split val --out docs/results/sft_thresholds.json
 uv run python scripts/tune_thresholds.py apply configs/generation/gpu_sft.yaml --split test --thresholds docs/results/sft_thresholds.json
+uv run python scripts/score.py configs/generation/gpu_sft_upweight.yaml --split val --compare configs/generation/gpu_sft.yaml  # the ablation
 ```
 
 ## Experiment tracking

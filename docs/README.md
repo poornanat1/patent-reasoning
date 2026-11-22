@@ -23,8 +23,9 @@ Each report opens with what it covers and its result. They are listed in the ord
 8. [evaluation.md](reports/evaluation.md): the scoring rubric, fixed before any training
 9. [baselines.md](reports/baselines.md): zero-shot and few-shot Qwen3-8B, with a review of 50 failures
 10. [sft.md](reports/sft.md): the QLoRA SFT adapter on validation, decision thresholds, and a review of 50 failures
+11. [held_out.md](reports/held_out.md): the oversampling ablation, the choice of adapter, and the held-out test and OOD scores
 
-The first three reports were written on early samples. The banners at the top of each one point to the current numbers.
+The first three reports were written on early samples, and sft.md on an earlier token limit. The banners at the top of each one point to the current numbers.
 
 ## Raw outputs
 

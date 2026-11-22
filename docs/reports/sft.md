@@ -1,5 +1,7 @@
 # SFT: validation scores and errors
 
+> **Update.** These numbers come from generations capped at 1,024 tokens. Every variant was later regenerated at 3,072 tokens, which removes the 30 unreadable outputs. Validation macro-F1 is then 0.456 for SFT and 0.544 with refitted thresholds. The current numbers, the oversampling ablation and the held-out scores are in [held_out.md](held_out.md).
+
 **What this covers.** This report evaluates experiment D, the QLoRA SFT adapter, on validation. It compares the adapter with the two GPU baselines ([baselines.md](baselines.md)), tests per-class decision thresholds over sampled decisions, and reviews 50 failures. It covers validation only. The held-out test and OOD evaluation of the frozen adapter comes later, so no choice made here has looked at those scores.
 
 **Result.**

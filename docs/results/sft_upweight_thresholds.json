@@ -1,0 +1,10 @@
+{
+  "config": "configs/generation/gpu_sft_upweight.yaml",
+  "fitted_on": "val",
+  "thresholds": {
+    "102": 0.4375,
+    "103": 0.25,
+    "112": 0.5,
+    "101": 0.25
+  }
+}
