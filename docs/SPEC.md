@@ -95,7 +95,7 @@ The schemas live in `src/patent_reasoning/schema.py`, with JSON Schema exports i
 | Partition | Target size |
 | --- | --- |
 | SFT train | ~20,000 claims |
-| DPO preference pairs | ~3,000 |
+| DPO preference pairs | ~4,000 |
 | Validation | 1,000 |
 | In-distribution test | 1,000 |
 | OOD test (technology centers 1600 and 1700) | 500–1,000 |
@@ -107,7 +107,7 @@ The schemas live in `src/patent_reasoning/schema.py`, with JSON Schema exports i
 - **Audited.** Evaluation examples that either manual audit found wrong are dropped, not moved to train. The audits, their residual error estimate and the dataset manifest are in [dataset_v1.md](reports/dataset_v1.md).
 - **Test sets stay unseen.** The final test sets are never shown to any optimizer, and never used to build preference pairs.
 
-**Preference pairs.** Each pair contrasts the example's target, which is always preferred, with a programmatic corruption that stays schema-valid and inside the input:
+**Preference pairs.** Each pair contrasts the example's SFT target, which is always preferred, with one of two kinds of rejected output. The first is a programmatic corruption that stays schema-valid and inside the input:
 
 - a swapped citation
 - the same rejection with no cited passages
@@ -115,7 +115,7 @@ The schemas live in `src/patent_reasoning/schema.py`, with JSON Schema exports i
 - full support claimed for a partially supported rejection
 - a false allowance of a rejected claim
 
-False-allowance pairs are capped at the number of false-rejection pairs, so DPO doesn't shift the decision prior. Details: [splits_and_preferences.md](reports/splits_and_preferences.md).
+The second is the SFT model's own wrong output: wrong grounds, a false rejection, a false allowance, or a citation outside the input. Each type is cut to a fixed quota, with the model's errors taking the largest share. False-allowance pairs are capped at the number of false-rejection pairs, so DPO doesn't shift the decision prior. Details: [preferences.md](reports/preferences.md).
 
 ## Experimental matrix
 

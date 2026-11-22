@@ -8,10 +8,12 @@ own seed, so a rerun reproduces them.
 
 Writes one line per example to ``<out_dir>/<split>.samples.jsonl``: the example ID, the
 decision of each sample (sorted statutes, ["no_rejection"], or null when unreadable) and
-how many samples hit the token limit. vLLM backend only.
+how many samples hit the token limit. ``--texts`` also keeps each sample's full text, which
+scripts/build_preferences.py turns into pairs against the model's own wrong outputs.
+vLLM backend only.
 
 Usage: python scripts/sample_decisions.py configs/generation/gpu_sft.yaml --split val
-           [--n 8] [--temperature 1.0] [--limit N]
+           [--n 8] [--temperature 1.0] [--limit N] [--texts]
 """
 
 import argparse
@@ -37,6 +39,7 @@ def main() -> None:
     parser.add_argument("--n", type=int, default=8)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--texts", action="store_true", help="keep each sample's text")
     args = parser.parse_args()
     cfg = load_config(args.config)
     p, m = cfg.params, cfg.params["model"]
@@ -67,11 +70,14 @@ def main() -> None:
             for e, samples in zip(batch, results, strict=True):
                 decisions = [sorted(d) if (d := predicted(text)) is not None else None
                              for text, _ in samples]  # fmt: skip
-                f.write(json.dumps({
+                record = {
                     "example_id": e.example_id, "n": args.n, "temperature": args.temperature,
                     "decisions": decisions,
                     "truncated": sum(finish == "length" for _, finish in samples),
-                }) + "\n")  # fmt: skip
+                }  # fmt: skip
+                if args.texts:
+                    record["texts"] = [text for text, _ in samples]
+                f.write(json.dumps(record) + "\n")
             f.flush()
             print(f"{min(b + batch_size, len(todo))}/{len(todo)} sampled", flush=True)
 

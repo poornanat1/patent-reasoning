@@ -48,7 +48,7 @@ uv run python scripts/build_claim_records.py   # -> data/interim/claim_records/c
 uv run python scripts/build_evidence.py        # -> data/interim/evidence/{documents,retrieval}.jsonl
 uv run python scripts/build_sft_corpus.py      # -> data/interim/sft_corpus/{examples,excluded}.jsonl
 uv run python scripts/build_splits.py          # -> data/processed/splits/{train,val,test,ood_test}.jsonl
-uv run python scripts/build_preferences.py     # -> data/processed/preferences/{train,val}.jsonl
+uv run python scripts/build_preferences.py     # -> data/processed/preferences/{train,val}.jsonl (needs the SFT outputs for the model-error pairs)
 uv run python scripts/audit_dataset.py sheet   # -> data/interim/audit/batch-*.md (manual review sheets)
 uv run python scripts/audit_dataset.py summarize  # -> docs/audits/dataset_audit_summary.json
 uv run python scripts/audit_dataset.py summarize configs/dataset_audit_v2.yaml  # second audit, with error rates
@@ -81,6 +81,7 @@ python scripts/train_sft.py configs/training/sft.yaml                           
 python scripts/generate.py configs/generation/gpu_sft.yaml --split val               # the adapter on bf16
 python scripts/sample_decisions.py configs/generation/gpu_sft.yaml --split val --n 16  # for decision thresholds
 scripts/run_sft_ablation.sh                                                          # baselines, both SFT adapters, the oversampling ablation
+scripts/run_dpo_negatives.sh                                                         # SFT samples on train, for the model-error DPO pairs
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:

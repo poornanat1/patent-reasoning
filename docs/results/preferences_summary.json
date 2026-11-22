@@ -4,87 +4,171 @@
     "unsupported_rejection",
     "false_rejection",
     "overconfident_support",
-    "false_allowance"
+    "false_allowance",
+    "model_wrong_ground",
+    "model_false_rejection",
+    "model_false_allowance",
+    "model_outside_input"
   ],
+  "quotas": {
+    "train": {
+      "model_wrong_ground": 1000,
+      "model_false_rejection": 300,
+      "model_false_allowance": 300,
+      "model_outside_input": 100,
+      "overconfident_support": 800,
+      "citation_corruption": 500,
+      "unsupported_rejection": 500,
+      "false_rejection": 300,
+      "false_allowance": 300
+    },
+    "val": {
+      "model_wrong_ground": 150,
+      "model_false_rejection": 50,
+      "model_false_allowance": 50,
+      "model_outside_input": 10,
+      "citation_corruption": 60,
+      "unsupported_rejection": 60,
+      "false_rejection": 40,
+      "false_allowance": 40
+    }
+  },
   "splits": {
     "train": {
       "examples": 20939,
-      "examples_with_pairs": 18692,
-      "pairs": 34735,
-      "pairs_by_type": {
-        "citation_corruption": 10362,
-        "unsupported_rejection": 10362,
+      "model_outputs": null,
+      "available_by_type": {
+        "citation_corruption": 8517,
+        "unsupported_rejection": 8517,
         "false_rejection": 3836,
-        "overconfident_support": 6339,
-        "false_allowance": 3836
+        "overconfident_support": 1845,
+        "false_allowance": 8517,
+        "model_wrong_ground": 0,
+        "model_false_rejection": 0,
+        "model_false_allowance": 0,
+        "model_outside_input": 0
+      },
+      "over_max_tokens": 1559,
+      "fitting_by_type": {
+        "citation_corruption": 8210,
+        "unsupported_rejection": 8210,
+        "false_rejection": 3572,
+        "overconfident_support": 1471,
+        "false_allowance": 3572,
+        "model_wrong_ground": 0,
+        "model_false_rejection": 0,
+        "model_false_allowance": 0,
+        "model_outside_input": 0
+      },
+      "pairs": 2400,
+      "examples_with_pairs": 2400,
+      "pairs_by_type": {
+        "citation_corruption": 500,
+        "unsupported_rejection": 500,
+        "false_rejection": 300,
+        "overconfident_support": 800,
+        "false_allowance": 300,
+        "model_wrong_ground": 0,
+        "model_false_rejection": 0,
+        "model_false_allowance": 0,
+        "model_outside_input": 0
       },
       "chosen_decision": {
-        "103": 14351,
-        "102": 11478,
-        "no_rejection": 3836,
-        "103+112": 1323,
-        "101+102": 1081,
-        "101+103": 967,
-        "102+112": 966,
-        "102+103": 351,
-        "101+103+112": 257,
-        "101+102+112": 94,
-        "102+103+112": 12,
-        "101+102+103": 12,
-        "101+102+103+112": 7
+        "103": 910,
+        "102": 849,
+        "no_rejection": 300,
+        "101+102": 86,
+        "101+103": 74,
+        "102+112": 73,
+        "103+112": 57,
+        "102+103": 29,
+        "101+103+112": 19,
+        "101+102+112": 3
       },
       "rejected_decision": {
-        "102": 13948,
-        "103": 12547,
-        "no_rejection": 3836,
-        "103+112": 1133,
-        "101+102": 934,
-        "101+103": 865,
-        "102+112": 840,
-        "102+103": 311,
-        "101+103+112": 220,
-        "101+102+112": 77,
-        "102+103+112": 11,
-        "101+102+103": 8,
-        "101+102+103+112": 5
+        "102": 1031,
+        "103": 772,
+        "no_rejection": 300,
+        "101+102": 74,
+        "101+103": 68,
+        "102+112": 62,
+        "103+112": 51,
+        "102+103": 24,
+        "101+103+112": 15,
+        "101+102+112": 3
       }
     },
     "val": {
       "examples": 1597,
-      "examples_with_pairs": 1375,
-      "pairs": 2750,
-      "pairs_by_type": {
+      "model_outputs": {
+        "examples_with_outputs": 1597,
+        "outputs": 1597,
+        "pairs": 781
+      },
+      "available_by_type": {
         "citation_corruption": 1013,
         "unsupported_rejection": 1013,
         "false_rejection": 362,
         "overconfident_support": 0,
-        "false_allowance": 362
+        "false_allowance": 1013,
+        "model_wrong_ground": 528,
+        "model_false_rejection": 127,
+        "model_false_allowance": 123,
+        "model_outside_input": 3
+      },
+      "over_max_tokens": 201,
+      "fitting_by_type": {
+        "citation_corruption": 968,
+        "unsupported_rejection": 968,
+        "false_rejection": 343,
+        "overconfident_support": 0,
+        "false_allowance": 343,
+        "model_wrong_ground": 503,
+        "model_false_rejection": 121,
+        "model_false_allowance": 107,
+        "model_outside_input": 3
+      },
+      "pairs": 453,
+      "examples_with_pairs": 453,
+      "pairs_by_type": {
+        "citation_corruption": 60,
+        "unsupported_rejection": 60,
+        "false_rejection": 40,
+        "overconfident_support": 0,
+        "false_allowance": 40,
+        "model_wrong_ground": 150,
+        "model_false_rejection": 50,
+        "model_false_allowance": 50,
+        "model_outside_input": 3
       },
       "chosen_decision": {
-        "102": 1071,
-        "103": 834,
-        "no_rejection": 362,
-        "102+112": 122,
-        "103+112": 109,
-        "101+103": 99,
-        "101+102": 58,
-        "102+103": 57,
-        "101+102+112": 16,
-        "101+103+112": 15,
-        "102+103+112": 7
+        "102": 123,
+        "103": 98,
+        "no_rejection": 90,
+        "112": 32,
+        "102+112": 28,
+        "103+112": 21,
+        "101+103": 18,
+        "102+103": 13,
+        "101": 10,
+        "101+102": 10,
+        "101+102+112": 5,
+        "101+103+112": 3,
+        "101+112": 1,
+        "102+103+112": 1
       },
       "rejected_decision": {
-        "102": 1268,
-        "103": 710,
-        "no_rejection": 362,
-        "102+112": 102,
-        "103+112": 92,
-        "101+103": 84,
-        "101+102": 52,
-        "102+103": 48,
-        "101+102+112": 14,
-        "101+103+112": 12,
-        "102+103+112": 6
+        "102": 191,
+        "103": 143,
+        "no_rejection": 90,
+        "102+112": 9,
+        "103+112": 5,
+        "101+103": 4,
+        "101+102": 3,
+        "112": 3,
+        "102+103": 3,
+        "101+103+112": 1,
+        "101+102+112": 1
       }
     }
   }

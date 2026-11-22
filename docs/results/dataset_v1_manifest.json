@@ -1,7 +1,7 @@
 {
  "dataset_version": "v1",
  "schema_version": "1.3",
- "git_commit": "f35e39fcf23922591cbf6e2ba4148ec31634e81d",
+ "git_commit": "68b31d6c75a95ebdfbd8c584df1cdfb5846d6d5d",
  "stages": {
   "oard_sample": {
    "config": {
@@ -116,20 +116,20 @@
   "preferences": {
    "config": {
     "path": "configs/preferences.yaml",
-    "sha256": "80b52e0379c1fe1739c319c3d5f7294036643480917c2618dbc2aabeebe7765a"
+    "sha256": "6d9237269155e43ab34106f3d7440a566be105af5ef3fc5380e9996eeec03aef"
    },
    "outputs": [
     {
      "path": "data/processed/preferences/train.jsonl",
-     "sha256": "0b953322e80d2224335bd1f1ec2bc76fb84c7ea317788b39bb2205bb3e7b0f4c",
-     "bytes": 522229054,
-     "lines": 34735
+     "sha256": "b45ff195e670fe830036766764f39081b2b7249643eb1394e0c15dc9fdaa99be",
+     "bytes": 36233814,
+     "lines": 2400
     },
     {
      "path": "data/processed/preferences/val.jsonl",
-     "sha256": "96c105c231a7f700fa41e63b389a53fc5e4dea413fe70bfe2670f5a770994e00",
-     "bytes": 40581518,
-     "lines": 2750
+     "sha256": "59fc3a4050a862b3f8d05de90450a544847c0ac1704cfe01a643bb60a8415b68",
+     "bytes": 6538744,
+     "lines": 453
     }
    ]
   },
@@ -127047,22 +127047,26 @@
  },
  "preference_pairs": {
   "train": {
-   "pairs": 34735,
+   "pairs": 2400,
    "types": {
-    "false_rejection": 3836,
-    "citation_corruption": 10362,
-    "unsupported_rejection": 10362,
-    "overconfident_support": 6339,
-    "false_allowance": 3836
+    "citation_corruption": 500,
+    "false_allowance": 300,
+    "unsupported_rejection": 500,
+    "false_rejection": 300,
+    "overconfident_support": 800
    }
   },
   "val": {
-   "pairs": 2750,
+   "pairs": 453,
    "types": {
-    "citation_corruption": 1013,
-    "unsupported_rejection": 1013,
-    "false_allowance": 362,
-    "false_rejection": 362
+    "citation_corruption": 60,
+    "false_allowance": 40,
+    "model_wrong_ground": 150,
+    "unsupported_rejection": 60,
+    "model_false_allowance": 50,
+    "false_rejection": 40,
+    "model_false_rejection": 50,
+    "model_outside_input": 3
    }
   }
  },

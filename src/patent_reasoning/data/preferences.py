@@ -1,9 +1,15 @@
 """Preference pairs for DPO, built from SFT examples.
 
-The chosen output is always the example's target (what the examiner did, grounded in the
-input). The rejected output is a programmatic corruption of it. Every rejected output is a
-valid ``ModelOutput`` that only cites documents and passages present in the input, so a
-pair differs in substance, not in format:
+The chosen output is the example's SFT target (``train.sft_records.target``), so DPO starts
+from exactly what SFT learned. Examples SFT excludes give no pairs, with one exception: a
+rejection whose mapping covers some limitations but not all is the chosen side of an
+``overconfident_support`` pair, the only place the model sees an honest "partially
+supported". A rejection with no mapped limitation at all gives no pairs, since an empty
+mapping can mean the examiner cited nothing or that extraction missed the citations.
+
+There are two kinds of rejected output. A programmatic corruption is a valid
+``ModelOutput`` that only cites documents and passages present in the input, so the pair
+differs in substance, not in format:
 
 - ``citation_corruption``: a mapped limitation cites a different passage of the input,
   one the examiner didn't cite for this claim
@@ -15,7 +21,16 @@ pair differs in substance, not in format:
 - ``false_allowance``: a rejected claim allowed, with every limitation "not disclosed"
   (the counterweight to ``false_rejection``, so DPO doesn't just learn to reject)
 
-Rejected outputs are templates, never treated as text anyone wrote.
+These are templates, never treated as text anyone wrote. The other kind is the SFT model's
+own output, when it is wrong (``model_pairs``): its explanations read like the chosen
+ones, so the pair can't be told apart by style, and its errors are the ones it actually
+makes:
+
+- ``model_wrong_ground``: rejects on different grounds (a 102 called a 103, a missed 112)
+- ``model_false_rejection``: rejects an allowable claim
+- ``model_false_allowance``: allows a rejected claim
+- ``model_outside_input``: the right decision, citing a document or passage not in the
+  input
 """
 
 from __future__ import annotations
@@ -24,13 +39,16 @@ import hashlib
 from dataclasses import dataclass
 
 from patent_reasoning.data.claim_records import word_coverage
+from patent_reasoning.model.output import parse
 from patent_reasoning.schema import (
+    NO_REJECTION,
     PRIOR_ART_STATUTES,
     Example,
     Ground,
     LimitationMapping,
     ModelOutput,
 )
+from patent_reasoning.train.sft_records import target as sft_target
 
 PAIR_TYPES = (
     "citation_corruption",
@@ -38,6 +56,12 @@ PAIR_TYPES = (
     "false_rejection",
     "overconfident_support",
     "false_allowance",
+)
+MODEL_PAIR_TYPES = (
+    "model_wrong_ground",
+    "model_false_rejection",
+    "model_false_allowance",
+    "model_outside_input",
 )
 
 
@@ -48,6 +72,7 @@ class Pair:
     split: str
     type: str
     example: Example
+    chosen: ModelOutput
     rejected: ModelOutput
 
     def to_dict(self) -> dict:
@@ -57,7 +82,7 @@ class Pair:
             "split": self.split,
             "type": self.type,
             "input": self.example.input.model_dump(),
-            "chosen": self.example.target.model_dump(),
+            "chosen": self.chosen.model_dump(),
             "rejected": self.rejected.model_dump(),
         }
 
@@ -172,9 +197,22 @@ def grounded_in_input(example: Example, output: ModelOutput) -> bool:
     return refs <= docs and mapped_docs <= docs and used <= passages
 
 
+def chosen(example: Example) -> tuple[ModelOutput | None, bool]:
+    """The chosen output, and whether it may only be the chosen side of an
+    ``overconfident_support`` pair (a partly mapped rejection SFT excluded)."""
+    t, reason = sft_target(example)
+    if t is not None:
+        return t, False
+    partly_mapped = reason == "art_mapping_partial" and example.target.explanation is not None
+    return (example.target, True) if partly_mapped else (None, False)
+
+
 def make_pairs(example: Example, split: str, limitations: list[str]) -> list[Pair]:
-    """All applicable pairs for one example. ``limitations`` is the claim's own limitations
-    (from its claim record), which the target's mapping may cover only partly."""
+    """All applicable programmatic pairs for one example. ``limitations`` is the claim's own
+    limitations (from its claim record), which the target's mapping may cover only partly."""
+    good, partial_only = chosen(example)
+    if good is None:
+        return []
     builders = {
         "citation_corruption": lambda: citation_corruption(example),
         "unsupported_rejection": lambda: unsupported_rejection(example),
@@ -182,13 +220,68 @@ def make_pairs(example: Example, split: str, limitations: list[str]) -> list[Pai
         "overconfident_support": lambda: overconfident_support(example, limitations),
         "false_allowance": lambda: false_allowance(example, limitations),
     }
+    if partial_only:
+        builders = {"overconfident_support": builders["overconfident_support"]}
     pairs = []
     for kind, build in builders.items():
         rejected = build()
-        if rejected is None or rejected == example.target:
+        if rejected is None or rejected == good:
             continue
         if not grounded_in_input(example, rejected):
             raise ValueError(f"{kind} for {example.example_id} cites outside the input")
         pairs.append(Pair(f"{example.example_id}:{kind}", example.example_id, split, kind,
-                          example, rejected))  # fmt: skip
+                          example, good, rejected))  # fmt: skip
     return pairs
+
+
+def model_error(example: Example, good: ModelOutput, output: ModelOutput) -> str | None:
+    """The model pair type ``output`` makes against ``good``, or None if it isn't wrong."""
+    if output.decision != good.decision:
+        if good.decision == {NO_REJECTION}:
+            return "model_false_rejection"
+        if output.decision == {NO_REJECTION}:
+            return "model_false_allowance"
+        return "model_wrong_ground"
+    return None if grounded_in_input(example, output) else "model_outside_input"
+
+
+def model_pairs(example: Example, split: str, texts: list[str]) -> list[Pair]:
+    """At most one pair from the SFT model's outputs for ``example`` (greedy, or several
+    samples): the first wrong one that parses, a wrong decision before an outside
+    citation. Only examples SFT trained on (or would have) give model pairs."""
+    good, partial_only = chosen(example)
+    if good is None or partial_only:
+        return []
+    wrong = []
+    for text in texts:
+        output = parse(text).output
+        if output is None or (kind := model_error(example, good, output)) is None:
+            continue
+        wrong.append((kind == "model_outside_input", kind, output))
+    if not wrong:
+        return []
+    _, kind, output = min(wrong, key=lambda w: w[0])
+    return [Pair(f"{example.example_id}:{kind}", example.example_id, split, kind, example,
+                 good, output)]  # fmt: skip
+
+
+def _order(pair_id: str) -> str:
+    return hashlib.sha256(pair_id.encode()).hexdigest()
+
+
+def select(pairs: list[Pair], quotas: dict[str, int]) -> list[Pair]:
+    """Keep up to ``quotas[type]`` pairs of each type (types not named are dropped), in a
+    fixed hash order. Scarce types choose first, and a pair from an example already chosen
+    is taken only when no unused example is left, so the kept pairs spread over as many
+    examples as possible. A type short of its quota keeps all it has."""
+    by_type: dict[str, list[Pair]] = {}
+    for pair in pairs:
+        if pair.type in quotas:
+            by_type.setdefault(pair.type, []).append(pair)
+    used, kept = set(), []
+    for kind in sorted(by_type, key=lambda k: (len(by_type[k]), k)):
+        ranked = sorted(by_type[kind], key=lambda p: (p.example_id in used, _order(p.pair_id)))
+        take = ranked[: quotas[kind]]
+        used |= {p.example_id for p in take}
+        kept += take
+    return sorted(kept, key=lambda p: _order(p.pair_id))

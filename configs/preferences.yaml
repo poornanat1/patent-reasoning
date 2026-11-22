@@ -1,5 +1,6 @@
-# Preference pairs for DPO: the examiner-grounded target versus a programmatic corruption.
-# Built from the train and validation splits only; test sets never contribute.
+# Preference pairs for DPO: the SFT target versus a programmatic corruption or the SFT
+# model's own wrong output. Built from the train and validation splits only; test sets
+# never contribute.
 name: preferences
 seed: 42
 tracking:
@@ -13,3 +14,37 @@ params:
   report: docs/results/preferences_summary.json
   # Cap false-allowance pairs at the number of false-rejection pairs per split.
   balance_decision_pairs: true
+  # The SFT adapter's outputs (configs/generation/gpu_sft.yaml). Train: 4 samples per
+  # example at T=1 (scripts/sample_decisions.py --texts). Val: the greedy outputs.
+  model_outputs:
+    train: data/interim/generations/gpu_sft/train.samples.jsonl
+    val: data/interim/generations/gpu_sft/val.jsonl
+  # The SFT sequence limit, counted as DPO training renders the pair.
+  max_tokens: 4096
+  tokenizer:
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+  # Pairs kept per type (types not listed are dropped). The model's own errors get the
+  # largest share: they are the errors to fix, and their explanations read like the chosen
+  # ones. The templated decision pairs stay small, since their one-line explanations can be
+  # told apart by style alone. Val pairs only measure DPO's held-out loss.
+  quotas:
+    train:
+      model_wrong_ground: 1000
+      model_false_rejection: 300
+      model_false_allowance: 300
+      model_outside_input: 100
+      overconfident_support: 800
+      citation_corruption: 500
+      unsupported_rejection: 500
+      false_rejection: 300
+      false_allowance: 300
+    val:
+      model_wrong_ground: 150
+      model_false_rejection: 50
+      model_false_allowance: 50
+      model_outside_input: 10
+      citation_corruption: 60
+      unsupported_rejection: 60
+      false_rejection: 40
+      false_allowance: 40
