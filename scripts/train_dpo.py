@@ -107,6 +107,7 @@ def main() -> None:
         bf16=m["compute_dtype"] == "bfloat16" and torch.cuda.is_available(),
         max_length=d["max_tokens"], beta=dpo["beta"], loss_type=[dpo["loss_type"]],
         ld_alpha=dpo["ld_alpha"], precompute_ref_log_probs=dpo["precompute_ref_log_probs"],
+        precompute_ref_batch_size=dpo.get("precompute_ref_batch_size"),
         logging_steps=t["logging_steps"], eval_strategy="steps", eval_steps=t["eval_steps"],
         save_steps=t["save_steps"], save_total_limit=t["save_total_limit"],
         report_to=["mlflow"], dataset_num_proc=8,

@@ -28,6 +28,7 @@ params:
     loss_type: sigmoid  # the standard DPO loss
     ld_alpha: null  # 1.0 or null: no down-weighting of the longer completion's extra tokens
     precompute_ref_log_probs: true  # one reference pass up front, none during training
+    precompute_ref_batch_size: 8  # pairs; forward only, so it fits well above the training batch
   train:
     epochs: 2
     learning_rate: 2.0e-5  # a tenth of SFT's: DPO adjusts the adapter, it doesn't retrain it
