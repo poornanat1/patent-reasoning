@@ -7,17 +7,24 @@ rejection whose mapping covers some limitations but not all is the chosen side o
 supported". A rejection with no mapped limitation at all gives no pairs, since an empty
 mapping can mean the examiner cited nothing or that extraction missed the citations.
 
+Both sides of every pair have a mapping the generation grammar allows (empty, or one entry
+per input limitation, in order), so no pair asks for an output the model can't write.
+
 There are two kinds of rejected output. A programmatic corruption is a valid
 ``ModelOutput`` that only cites documents and passages present in the input, so the pair
 differs in substance, not in format:
 
 - ``citation_corruption``: a mapped limitation cites a different passage of the input,
-  one the examiner didn't cite for this claim
+  one that holds under ``SUPPORT_FLOOR`` of the limitation's content words, where the
+  examiner's passage holds at least that. A random other passage is too often as good as
+  the examiner's (the pair audit found 4 of 14 such swaps ambiguous).
 - ``unsupported_rejection``: the same rejection, but asserting disclosure with no passages
 - ``false_rejection``: an allowable claim rejected under 102 over the main cited
   reference, with every limitation "disclosed" by its best-matching passage
-- ``overconfident_support``: a partially supported rejection presented as fully
-  supported, with invented mappings for the unmapped limitations
+- ``overconfident_support``: a partly mapped rejection, with the unmapped limitations
+  marked "no cited passage discloses it", against the same output claiming "supported".
+  Only the status differs. Inventing citations for the unmapped limitations made a
+  rejected side that was often right (7 of 14 audited).
 - ``false_allowance``: a rejected claim allowed, with every limitation "not disclosed"
   (the counterweight to ``false_rejection``, so DPO doesn't just learn to reject)
 
@@ -26,7 +33,10 @@ own output, when it is wrong (``model_pairs``): its explanations read like the c
 ones, so the pair can't be told apart by style, and its errors are the ones it actually
 makes:
 
-- ``model_wrong_ground``: rejects on different grounds (a 102 called a 103, a missed 112)
+- ``model_wrong_ground``: rejects on different grounds (a 102 called a 103, a missed 112).
+  Not when the examiner rejected under "102 or, in the alternative, 103" over one
+  reference and the model gave one of the two: nothing in the input says an examiner
+  will hedge.
 - ``model_false_rejection``: rejects an allowable claim
 - ``model_false_allowance``: allows a rejected claim
 - ``model_outside_input``: the right decision, citing a document or passage not in the
@@ -39,6 +49,7 @@ import hashlib
 from dataclasses import dataclass
 
 from patent_reasoning.data.claim_records import word_coverage
+from patent_reasoning.eval.faithfulness import SUPPORT_FLOOR
 from patent_reasoning.model.output import parse
 from patent_reasoning.schema import (
     NO_REJECTION,
@@ -112,23 +123,31 @@ def _has_art(example: Example) -> bool:
 
 def citation_corruption(example: Example) -> ModelOutput | None:
     target = example.target
+    if not _has_art(example):
+        return None
     passages = _passages(example)
+    text = {pid: t for ps in passages.values() for pid, t in ps}
     cited = {p for m in target.claim_mapping for p in m.passage_ids}
-    mapped = [m for m in target.claim_mapping if m.passage_ids]
-    if not _has_art(example) or not mapped:
-        return None
-    victim = mapped[0]
-    same_doc = [pid for pid, _ in passages.get(victim.document_id, []) if pid not in cited]
-    others = [(doc, pid) for doc, ps in passages.items() for pid, _ in ps if pid not in cited]
-    if same_doc:
-        doc, pid = victim.document_id, _pick(same_doc, example.example_id)
-    elif others:
-        doc, pid = others[0]
-    else:
-        return None
-    corrupted = victim.model_copy(update={"document_id": doc, "passage_ids": [pid]})
-    mapping = [corrupted if m is victim else m for m in target.claim_mapping]
-    return target.model_copy(update={"claim_mapping": mapping})
+    for victim in target.claim_mapping:
+        if not victim.passage_ids:
+            continue
+        best = max(word_coverage(victim.limitation, text[p]) for p in victim.passage_ids)
+        if best < SUPPORT_FLOOR:
+            continue
+        weak = [(doc, pid) for doc, ps in passages.items() for pid, t in ps
+                if pid not in cited
+                and word_coverage(victim.limitation, t) < SUPPORT_FLOOR]  # fmt: skip
+        same_doc = [pid for doc, pid in weak if doc == victim.document_id]
+        if same_doc:
+            doc, pid = victim.document_id, _pick(same_doc, example.example_id)
+        elif weak:
+            doc, pid = min(weak)
+        else:
+            continue
+        corrupted = victim.model_copy(update={"document_id": doc, "passage_ids": [pid]})
+        mapping = [corrupted if m is victim else m for m in target.claim_mapping]
+        return target.model_copy(update={"claim_mapping": mapping})
+    return None
 
 
 def unsupported_rejection(example: Example) -> ModelOutput | None:
@@ -159,22 +178,24 @@ def false_rejection(example: Example, limitations: list[str]) -> ModelOutput | N
                        explanation=explanation, evidence_status="supported")  # fmt: skip
 
 
-def overconfident_support(example: Example, limitations: list[str]) -> ModelOutput | None:
+def complete(example: Example) -> ModelOutput | None:
+    """A partly mapped rejection as the grammar allows it: one entry per input limitation,
+    in order, the unmapped ones marked "no cited passage discloses it"."""
     target = example.target
-    if not _has_art(example) or target.evidence_status != "partially_supported":
+    mapped = {m.limitation: m for m in target.claim_mapping}
+    limitations = example.input.limitations
+    if not mapped or not set(mapped) < set(limitations):
         return None
-    passages = _passages(example)
-    mapped = {m.limitation for m in target.claim_mapping}
-    missing = [lim for lim in limitations if lim not in mapped]
-    if not missing or not passages:
+    mapping = [mapped.get(lim) or LimitationMapping(limitation=lim, disclosed=False)
+               for lim in limitations]  # fmt: skip
+    return target.model_copy(update={"claim_mapping": mapping})
+
+
+def overconfident_support(good: ModelOutput) -> ModelOutput | None:
+    """The same output claiming full support, when a limitation has no cited passage."""
+    if good.evidence_status != "partially_supported":
         return None
-    invented = []
-    for lim in missing:
-        doc, pid = _best_passage(lim, passages)
-        invented.append(LimitationMapping(limitation=lim, disclosed=True, document_id=doc,
-                                          passage_ids=[pid]))  # fmt: skip
-    return target.model_copy(update={"claim_mapping": list(target.claim_mapping) + invented,
-                                     "evidence_status": "supported"})  # fmt: skip
+    return good.model_copy(update={"evidence_status": "supported"})
 
 
 def false_allowance(example: Example, limitations: list[str]) -> ModelOutput | None:
@@ -203,13 +224,17 @@ def chosen(example: Example) -> tuple[ModelOutput | None, bool]:
     t, reason = sft_target(example)
     if t is not None:
         return t, False
-    partly_mapped = reason == "art_mapping_partial" and example.target.explanation is not None
-    return (example.target, True) if partly_mapped else (None, False)
+    if reason != "art_mapping_partial" or example.target.explanation is None:
+        return None, False
+    if example.target.evidence_status != "partially_supported":
+        return None, False
+    completed = complete(example)
+    return (completed, True) if completed is not None else (None, False)
 
 
 def make_pairs(example: Example, split: str, limitations: list[str]) -> list[Pair]:
     """All applicable programmatic pairs for one example. ``limitations`` is the claim's own
-    limitations (from its claim record), which the target's mapping may cover only partly."""
+    limitations (from its claim record)."""
     good, partial_only = chosen(example)
     if good is None:
         return []
@@ -217,7 +242,7 @@ def make_pairs(example: Example, split: str, limitations: list[str]) -> list[Pai
         "citation_corruption": lambda: citation_corruption(example),
         "unsupported_rejection": lambda: unsupported_rejection(example),
         "false_rejection": lambda: false_rejection(example, limitations),
-        "overconfident_support": lambda: overconfident_support(example, limitations),
+        "overconfident_support": lambda: overconfident_support(good),
         "false_allowance": lambda: false_allowance(example, limitations),
     }
     if partial_only:
@@ -234,9 +259,23 @@ def make_pairs(example: Example, split: str, limitations: list[str]) -> list[Pai
     return pairs
 
 
+def alternative_grounds(output: ModelOutput) -> bool:
+    """A "102 or, in the alternative, 103" rejection: both grounds over one same reference."""
+    refs = {g.statute: g.references for g in output.grounds if g.statute in PRIOR_ART_STATUTES}
+    return len(refs) == 2 and refs["102"] == refs["103"] and len(refs["102"]) == 1
+
+
 def model_error(example: Example, good: ModelOutput, output: ModelOutput) -> str | None:
-    """The model pair type ``output`` makes against ``good``, or None if it isn't wrong."""
+    """The model pair type ``output`` makes against ``good``, or None if it isn't wrong, or
+    is wrong in a way the input can't settle."""
     if output.decision != good.decision:
+        hedged = good.decision - output.decision
+        if (
+            alternative_grounds(good)
+            and output.decision < good.decision
+            and (hedged in ({"102"}, {"103"}))
+        ):
+            return None
         if good.decision == {NO_REJECTION}:
             return "model_false_rejection"
         if output.decision == {NO_REJECTION}:
