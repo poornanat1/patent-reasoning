@@ -84,6 +84,8 @@ python scripts/generate.py configs/generation/gpu_sft.yaml --split val          
 python scripts/sample_decisions.py configs/generation/gpu_sft.yaml --split val --n 16  # for decision thresholds
 scripts/run_sft_ablation.sh                                                          # baselines, both SFT adapters, the oversampling ablation
 scripts/run_dpo_negatives.sh                                                         # SFT samples on train, for the model-error DPO pairs
+python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir checkpoints/dpo-smoke
+scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:
