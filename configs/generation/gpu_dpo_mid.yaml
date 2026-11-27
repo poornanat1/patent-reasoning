@@ -1,0 +1,26 @@
+# The DPO adapter halfway through training (checkpoints/dpo/mid, which scripts/run_dpo.sh
+# copies from the checkpoint nearest half the steps), to choose between it and the final
+# adapter on validation. On the bf16 weights,
+# zero-shot prompt, same backend and grammar as the GPU baselines.
+name: gpu-dpo-mid
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    quantization: null  # bf16; vLLM no longer loads bitsandbytes NF4
+    max_model_len: 32768  # Qwen3-8B native context; some OOD prompts exceed 16k
+    batch_size: 256
+    adapter: checkpoints/dpo/mid
+    max_new_tokens: 3072  # past the explanation cap, so a citation loop ends there and still parses
+    constrained: true
+  prompt:
+    shots: []
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_dpo_mid

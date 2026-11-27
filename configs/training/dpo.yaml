@@ -1,0 +1,43 @@
+# Experiment E: DPO from the SFT adapter. The policy starts as checkpoints/sft/final on the
+# 4-bit NF4 base, exactly as SFT trained it. The reference is a frozen copy of that adapter,
+# so the loss measures movement away from the SFT model. Trained on the preference pairs of
+# scripts/build_preferences.py, rendered by patent_reasoning.train.dpo_records. Evaluated
+# like every variant, with the adapter on the bf16 weights.
+name: dpo
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    quant_type: nf4
+    double_quant: true
+    compute_dtype: bfloat16
+    adapter: checkpoints/sft/final  # the starting policy and the reference
+  data:
+    preferences_dir: data/processed/preferences
+    max_tokens: 4096  # prompt + the longer completion; the SFT limit
+    eval_pairs: 200  # validation pairs for the eval loss
+    # Fail if the train pairs hold none of the SFT model's own errors (the model_* types),
+    # which need scripts/run_dpo_negatives.sh. Off only for a smoke test.
+    require_model_pairs: true
+  dpo:
+    beta: 0.1  # how strongly drifting from the SFT model is penalized (TRL's default)
+    loss_type: sigmoid  # the standard DPO loss
+    ld_alpha: null  # 1.0 or null: no down-weighting of the longer completion's extra tokens
+    precompute_ref_log_probs: true  # one reference pass up front, none during training
+  train:
+    epochs: 2
+    learning_rate: 2.0e-5  # a tenth of SFT's: DPO adjusts the adapter, it doesn't retrain it
+    lr_scheduler: cosine
+    warmup_ratio: 0.1
+    per_device_batch_size: 2  # pairs, so 4 sequences, as in SFT
+    gradient_accumulation_steps: 8  # effective batch 16 pairs
+    gradient_checkpointing: true
+    logging_steps: 5
+    eval_steps: 32
+    save_steps: 32
+    save_total_limit: 20  # keep every checkpoint: the one to evaluate is chosen on validation
+  out_dir: checkpoints/dpo
