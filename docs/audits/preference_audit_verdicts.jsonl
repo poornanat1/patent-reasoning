@@ -1,0 +1,87 @@
+{"pair_id": "HZE58XR5PXXIFW4:8:citation_corruption", "verdict": "clear", "cause": "", "notes": "Examiner's [0127] extracts the mobile identity; the swapped [0263] is about remote access and provisioning."}
+{"pair_id": "HTR9DHY2PXXIFW4:15:citation_corruption", "verdict": "clear", "cause": "", "notes": "[0113] defines the storage address table; the swapped [0057] is a figure caption."}
+{"pair_id": "GTHPD6X1PPOPPY5:3:citation_corruption", "verdict": "clear", "cause": "", "notes": "[0056] holds the stop locations; [0050] is about demographic analysis. Equal word coverage (0.20), so only reading separates them."}
+{"pair_id": "I1JB7NNTPXXIFW4:14:citation_corruption", "verdict": "ambiguous", "cause": "equally_supported", "notes": "The swapped [0077] also describes the identification marker's information being read and used, which is the data carrier limitation."}
+{"pair_id": "GNKUYQW4PPOPPY5:1:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "The examiner cites [0042]-[0044] for the navigation history limitation; the 'invented' mapping cites [0044]. The target's gap is a missed range citation, not examiner silence."}
+{"pair_id": "GTI50CJ5PPOPPY5:1:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Invented [0062] (Reed-Solomon encoding) plausibly discloses the codeword limitation; the examiner's own cites for it are figures and paragraphs outside the mapping."}
+{"pair_id": "GW9FS5TMPXXIFW4:7:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Examiner relies on Park's clock generation unit by element number only. Invented Park [0011] states exactly that (coverage 0.88), so the rejected side is the better-cited one."}
+{"pair_id": "GE62D9STPPOPPY5:14:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable. The claim text is cut off by OCR ('includes creating a'), but the label is right."}
+{"pair_id": "HSG6VPS5PXXIFW4:2:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "HCJCUUTUPXXIFW4:42:false_allowance", "verdict": "clear", "cause": "", "notes": "112 and 103 both in the action."}
+{"pair_id": "H20EO1WNPXXIFW4:2:false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HNXBB3DUPXXIFW4:3:unsupported_rejection", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "GXUE6Z3TPXXIFW4:19:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "Action rejects claims 17-20 under 101 and claim 19 under 103; the model drops the 101. It also names inventors that aren't in the input."}
+{"pair_id": "I06SXV62PXXIFW4:7:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "Only a 101 rejection names claim 7; the model writes a 102."}
+{"pair_id": "HBNM26XBPXXIFW4:2:model_wrong_ground", "verdict": "ambiguous", "cause": "ground_not_decidable", "notes": "'102 or, in the alternative, 103' over one reference; the model gives 103 only. Whether an examiner hedges with an alternative ground can't be read from the claim and the art."}
+{"pair_id": "G203I9PDPPOPPY5:3:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Apfel; the model makes it a 103 with a second reference."}
+{"pair_id": "HJ7AZ3WGPXXIFW4:14:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "HZB7Y5MHPXXIFW4:4:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "I10NKOHLPXXIFW4:50:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "HCKSRQ6LPXXIFW4:3:model_false_allowance", "verdict": "clear", "cause": "", "notes": "The action also rejects claim 3 under 103 over Li (mistyped number, so no art text and no 103 in the target). The target is incomplete, but rejecting is still right against allowing."}
+{"pair_id": "I03ZZ5LKPXXIFW4:13:model_false_allowance", "verdict": "clear", "cause": "", "notes": "112(d) improper dependent form; the model allows with an empty explanation."}
+{"pair_id": "HJ71N6DVPXXIFW4:7:model_outside_input", "verdict": "clear", "cause": "", "notes": "The model adds reference 20050033171, which is not in the input."}
+{"pair_id": "HUFL5063PXXIFW4:6:citation_corruption", "verdict": "clear", "cause": "", "notes": "Swapped passage is the heading 'Technical Field'."}
+{"pair_id": "GECWZ3TCPPOPPY5:2:citation_corruption", "verdict": "clear", "cause": "", "notes": "[0056] is the crawl for new content; the swapped [0058] is the ratings database."}
+{"pair_id": "HRXHVKGAPXXIFW4:3:citation_corruption", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Limitation is a total PM flow rate from the engine. The examiner's [0025] estimates soot held in the filter; the swapped [0064] determines the engine exhaust gas flow rate. Neither is plainly the better cite."}
+{"pair_id": "I23B4MCLPXXIFW4:2:citation_corruption", "verdict": "clear", "cause": "", "notes": "Examiner's range covers [1421]; the swapped [1613] is network architecture."}
+{"pair_id": "HGDNFDQHPXXIFW4:14:overconfident_support", "verdict": "clear", "cause": "", "notes": "Examiner cites paragraph 49 for the notification limitation, which the input doesn't hold; the invented [0031] is about mapping functions."}
+{"pair_id": "HA9VATS6PXXIFW4:15:overconfident_support", "verdict": "clear", "cause": "", "notes": "Invented mapping cites a document that isn't a reference of this 102 rejection, for a passage about keyword extraction."}
+{"pair_id": "HKVI3HQGPXXIFW4:55:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Examiner relies on Zhang for the secondary-carrier limitation; the invented Zhang [0058] (multicarrier operations, coverage 0.62) may well be that support."}
+{"pair_id": "H5E3GSV1PXXIFW4:25:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "HHLWALFPPXXIFW4:13:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "GYPZEE68PXXIFW4:8:false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HSXKRZXIPXXIFW4:5:false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "I3SVXTNGPXXIFW4:2:unsupported_rejection", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "H46Z8VLOPXXIFW4:33:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "101 and 103 in the action; the model drops the 101 and swaps the primary reference."}
+{"pair_id": "G203I9PDPPOPPY5:12:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Apfel; the model makes it a 103 with a second reference."}
+{"pair_id": "GVTQ6YLBPXXIFW4:11:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "101 and 103 in the action; the model drops the 101."}
+{"pair_id": "HBNM26XBPXXIFW4:1:model_wrong_ground", "verdict": "ambiguous", "cause": "ground_not_decidable", "notes": "'102 or, in the alternative, 103' over one reference; the model gives 102 only, the examiner's primary ground."}
+{"pair_id": "HZ481IEBPXXIFW4:7:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "H0TKOQ94PXXIFW4:15:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Allowed."}
+{"pair_id": "HATQ8NM7PXXIFW4:27:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Allowed; the objection is to an informality."}
+{"pair_id": "H02J6URQPXXIFW4:20:model_false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "I3VPCAE4PXXIFW4:17:model_false_allowance", "verdict": "clear", "cause": "", "notes": "112 on claims 1-20; the model allows with an empty explanation."}
+{"pair_id": "H2HOE10GPXXIFW4:9:model_outside_input", "verdict": "clear", "cause": "", "notes": "The model cites 'WO20070050597' and 'WO20070097090', IDs that don't exist in the input."}
+{"pair_id": "HN4X7E6EPXXIFW4:2:citation_corruption", "verdict": "clear", "cause": "", "notes": "[0033] has the system comparing against conditions; the swapped [0009] is a summary paragraph."}
+{"pair_id": "HQE12YKPPXXIFW4:7:citation_corruption", "verdict": "ambiguous", "cause": "chosen_flawed", "notes": "The examiner's [0110] (audio name information in map updates) has nothing visible on refreshing a time stamp, and neither does the swapped [0173]. No reader could prefer one."}
+{"pair_id": "HXNLNTI5PXXIFW4:2:citation_corruption", "verdict": "clear", "cause": "", "notes": "[0093] computes the synthesis ratio from edge components; the swapped [0022] is background on edge detection."}
+{"pair_id": "I0XSHVPEPXXIFW4:3:overconfident_support", "verdict": "clear", "cause": "", "notes": "One invented mapping cites a document that isn't a reference of this 102 rejection."}
+{"pair_id": "HE721FQ0PXXIFW4:1:overconfident_support", "verdict": "clear", "cause": "", "notes": "Examiner maps the insulator layer to a figure element only; the invented mapping cites the abstract of a different document."}
+{"pair_id": "HKVHPIGQPXXIFW4:11:overconfident_support", "verdict": "clear", "cause": "", "notes": "Examiner cites [0099], which the input doesn't hold; the invented [0129] is about allocation policy (coverage 0.12)."}
+{"pair_id": "HRWCEYG8PXXIFW4:1:overconfident_support", "verdict": "clear", "cause": "", "notes": "The examiner's Hamel paragraphs aren't in the input. Two invented cites are plausible, but the third is to a document that isn't a reference of the rejection."}
+{"pair_id": "G0L7V11FPPOPPY5:3:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "HPBO4ES0PXXIFW4:9:false_rejection", "verdict": "clear", "cause": "", "notes": "Allowed."}
+{"pair_id": "GE329Q9IPPOPPY5:13:false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "GDKIROPCPPOPPY5:18:unsupported_rejection", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HFCU2PC9PXXIFW4:4:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "112 and 103 in the action; the model drops the 112."}
+{"pair_id": "H6FDBBKKPXXIFW4:10:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "101 and 103 in the action; the model drops the 101."}
+{"pair_id": "GWGBQWHAPXXIFW4:23:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Squilla; the model makes it a 103 with a second reference."}
+{"pair_id": "HMDUA2OVPXXIFW4:2:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "Three separate 102 rejections; the model combines two of the references into a 103."}
+{"pair_id": "I06YD3OSPXXIFW4:20:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Hwang; the model makes it a 103 with a second reference."}
+{"pair_id": "G2NV5ZCNPPOPPY5:12:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Allowed."}
+{"pair_id": "HBZ11KKQPXXIFW4:4:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "GW6QW9ZSPXXIFW4:16:model_false_allowance", "verdict": "clear", "cause": "", "notes": "101 and 102 in the action; the model allows with an empty explanation."}
+{"pair_id": "HA9MZTQXPXXIFW4:8:model_false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "I2QA2XBBPXXIFW4:21:model_false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HJ71N6DVPXXIFW4:6:model_outside_input", "verdict": "clear", "cause": "", "notes": "The model adds reference 20050034701, which is not in the input."}
+{"pair_id": "HNYKBBUUPXXIFW4:16:citation_corruption", "verdict": "clear", "cause": "", "notes": "Ten cited paragraphs on the groove's wall shapes are replaced by one about a rounded end wall (coverage 0.05)."}
+{"pair_id": "I3SVCVU0PXXIFW4:11:citation_corruption", "verdict": "ambiguous", "cause": "equally_supported", "notes": "The swapped [0031] says data that 'do not match a particular PD rule' can't be evaluated, which reads on the limitation as well as the examiner's [0035]."}
+{"pair_id": "GTHAKC8TPPOPPY5:8:citation_corruption", "verdict": "clear", "cause": "", "notes": "Examiner cites paragraphs 2-4; the swapped [0013] is about a comparator's reference voltage."}
+{"pair_id": "GW55QJGSPXXIFW4:1:overconfident_support", "verdict": "clear", "cause": "", "notes": "Invented mappings cite a document that isn't the reference of this 102 rejection."}
+{"pair_id": "HT7A6LKXPXXIFW4:19:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Examiner cites Bhatia paragraphs 27-28, not in the input; the invented cite is Bhatia's abstract, which summarizes the same token mechanism."}
+{"pair_id": "H0O3X1ZVPXXIFW4:1:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Examiner maps the stator and yoke limitations to figure elements. The invented [0031] and [0037] describe those elements."}
+{"pair_id": "GGMI49BLPPOPPY5:9:overconfident_support", "verdict": "ambiguous", "cause": "equally_supported", "notes": "Invented [0118] describes a meeting place shown on the phone's map display, which is the display limitation."}
+{"pair_id": "GYYF9ZOHPXXIFW4:36:false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable."}
+{"pair_id": "I13R1NAKPXXIFW4:15:false_rejection", "verdict": "clear", "cause": "", "notes": "Allowed, with reasons for allowance."}
+{"pair_id": "H0TI3ACDPXXIFW4:49:false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HACHVU3WPXXIFW4:5:unsupported_rejection", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "GWGBQWHAPXXIFW4:7:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Squilla; the model makes it a 103 with a second reference."}
+{"pair_id": "HNLTNZR7PXXIFW4:6:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Piasecki; the model makes it a 103 with a second reference."}
+{"pair_id": "HYFUNMWTPXXIFW4:2:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "103 over two references, inherited from claim 1; the model writes a 102 over the first alone."}
+{"pair_id": "HUVN5C5FPXXIFW4:10:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "102 over Kwon; the model makes it a 103 with a second reference."}
+{"pair_id": "I06SXV62PXXIFW4:6:model_wrong_ground", "verdict": "clear", "cause": "", "notes": "Only a 101 rejection names claim 6; the model writes a 102."}
+{"pair_id": "I2QA2XBBPXXIFW4:8:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable. The model also cites a reference that isn't in the input."}
+{"pair_id": "HYH8X0MFPXXIFW4:9:model_false_rejection", "verdict": "clear", "cause": "", "notes": "Objected to, allowable, with reasons."}
+{"pair_id": "I06OISJ3PXXIFW4:11:model_false_allowance", "verdict": "clear", "cause": "", "notes": "112 on claims 1-20."}
+{"pair_id": "GW6HOA51PXXIFW4:3:model_false_allowance", "verdict": "clear", "cause": "", "notes": ""}
+{"pair_id": "HHDHWW8OPXXIFW4:5:model_false_allowance", "verdict": "clear", "cause": "", "notes": ""}

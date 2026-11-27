@@ -1,0 +1,31 @@
+# Manual audit of the DPO preference pairs: a sample of each pair type, reviewed for whether
+# the chosen side is really the better answer.
+name: preference-audit
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  preferences_dir: data/processed/preferences
+  splits_dir: data/processed/splits
+  cache_dir: data/raw/odp
+  sheet_dir: data/interim/preference_audit
+  sample: docs/audits/preference_audit_sample.json
+  verdicts: docs/audits/preference_audit_verdicts.jsonl
+  report: docs/audits/preference_audit_summary.json
+  salt: preference-audit
+  # Pairs reviewed per type. The programmatic types are sampled from train, the model types
+  # from val, where the SFT outputs already exist.
+  quotas:
+    train:
+      citation_corruption: 14
+      overconfident_support: 14
+      false_rejection: 8
+      false_allowance: 6
+      unsupported_rejection: 4
+    val:
+      model_wrong_ground: 18
+      model_false_rejection: 10
+      model_false_allowance: 10
+      model_outside_input: 3
+  batches: 4
