@@ -25,10 +25,11 @@ Each report opens with what it covers and its result. They are listed in the ord
 10. [sft.md](reports/sft.md): the QLoRA SFT adapter on validation, decision thresholds, and a review of 50 failures
 11. [held_out.md](reports/held_out.md): the oversampling ablation, the choice of adapter, and the held-out test and OOD scores
 12. [preferences.md](reports/preferences.md): the refined DPO preference pairs, including pairs from the SFT model's own errors
+13. [preference_audit.md](reports/preference_audit.md): a manual audit of 87 preference pairs, and the rule changes that remove the ambiguous ones
 
 The first three reports were written on early samples, and sft.md on an earlier token limit. The banners at the top of each one point to the current numbers.
 
 ## Raw outputs
 
 - [results/](results/): machine-written summaries the pipeline regenerates, including the dataset v1 manifest
-- [audits/](audits/): the hand-labeled audit samples and verdicts, and the failure reviews of each variant. The split builder reads the verdicts to drop audited errors from evaluation, so treat them as inputs, not just records.
+- [audits/](audits/): the hand-labeled audit samples and verdicts (dataset and preference pairs), and the failure reviews of each variant. The split builder reads the verdicts to drop audited errors from evaluation, so treat them as inputs, not just records.

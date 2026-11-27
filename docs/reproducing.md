@@ -52,6 +52,8 @@ uv run python scripts/build_preferences.py     # -> data/processed/preferences/{
 uv run python scripts/audit_dataset.py sheet   # -> data/interim/audit/batch-*.md (manual review sheets)
 uv run python scripts/audit_dataset.py summarize  # -> docs/audits/dataset_audit_summary.json
 uv run python scripts/audit_dataset.py summarize configs/dataset_audit_v2.yaml  # second audit, with error rates
+uv run python scripts/audit_preferences.py sheet      # -> data/interim/preference_audit/batch-*.md (pair review sheets)
+uv run python scripts/audit_preferences.py summarize  # -> docs/audits/preference_audit_summary.json
 uv run python scripts/build_manifest.py        # -> data/processed/manifest.json (dataset v1)
 ```
 

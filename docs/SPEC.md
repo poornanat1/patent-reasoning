@@ -109,13 +109,13 @@ The schemas live in `src/patent_reasoning/schema.py`, with JSON Schema exports i
 
 **Preference pairs.** Each pair contrasts the example's SFT target, which is always preferred, with one of two kinds of rejected output. The first is a programmatic corruption that stays schema-valid and inside the input:
 
-- a swapped citation
+- a citation swapped for a passage that doesn't support the limitation
 - the same rejection with no cited passages
 - a false rejection of an allowable claim
-- full support claimed for a partially supported rejection
+- full support claimed for a rejection in which a limitation has no cited passage
 - a false allowance of a rejected claim
 
-The second is the SFT model's own wrong output: wrong grounds, a false rejection, a false allowance, or a citation outside the input. Each type is cut to a fixed quota, with the model's errors taking the largest share. False-allowance pairs are capped at the number of false-rejection pairs, so DPO doesn't shift the decision prior. Details: [preferences.md](reports/preferences.md).
+The second is the SFT model's own wrong output: wrong grounds, a false rejection, a false allowance, or a citation outside the input. Each type is cut to a fixed quota, with the model's errors taking the largest share. False-allowance pairs are capped at the number of false-rejection pairs, so DPO doesn't shift the decision prior. A manual audit of 87 pairs set these rules. Details: [preferences.md](reports/preferences.md) and [preference_audit.md](reports/preference_audit.md).
 
 ## Experimental matrix
 
