@@ -1,7 +1,7 @@
 {
  "dataset_version": "v1",
  "schema_version": "1.3",
- "git_commit": "c6d4bb382c59cf7ca1141a0a6e90a15abe71939a",
+ "git_commit": "b7fa79b18dc64f42c9455a6d47702906b786551e",
  "stages": {
   "oard_sample": {
    "config": {
@@ -121,9 +121,9 @@
    "outputs": [
     {
      "path": "data/processed/preferences/train.jsonl",
-     "sha256": "255c73ef9ef86bf855d4b3e64ee493a9a42a73b092e3ea748026ea12113496cc",
-     "bytes": 36542987,
-     "lines": 2400
+     "sha256": "9a23f786cca2b0755b36aeaa7870616e761c56885e0790ae439e0d01047daed6",
+     "bytes": 60166547,
+     "lines": 4052
     },
     {
      "path": "data/processed/preferences/val.jsonl",
@@ -127047,13 +127047,17 @@
  },
  "preference_pairs": {
   "train": {
-   "pairs": 2400,
+   "pairs": 4052,
    "types": {
     "false_allowance": 300,
     "citation_corruption": 500,
+    "model_false_allowance": 300,
     "unsupported_rejection": 500,
+    "model_wrong_ground": 1000,
+    "model_false_rejection": 300,
     "false_rejection": 300,
-    "overconfident_support": 800
+    "overconfident_support": 800,
+    "model_outside_input": 52
    }
   },
   "val": {

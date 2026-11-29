@@ -1,0 +1,146 @@
+[
+ {
+  "pair_id": "HLNOAOYFPXXIFW4:2:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "61259e1131f8f711"
+ },
+ {
+  "pair_id": "HL6J6Z2HPXXIFW4:5:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "58adc605900f71a6"
+ },
+ {
+  "pair_id": "I3ZZ62Y4PXXIFW4:9:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "065823e1473b0959"
+ },
+ {
+  "pair_id": "HW0NSOKTPXXIFW4:6:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "8b32b88afc9a6255"
+ },
+ {
+  "pair_id": "GVJL67HIPXXIFW4:7:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "ccd0e5b3a1c88e34"
+ },
+ {
+  "pair_id": "GMJ8FUVKPPOPPY5:10:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "214d5f76f2dddc5c"
+ },
+ {
+  "pair_id": "HE9VOB10PXXIFW4:3:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "0add3c6bbd98b547"
+ },
+ {
+  "pair_id": "GTI49PW2PPOPPY5:10:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "55e8ea1c992e505d"
+ },
+ {
+  "pair_id": "HUEC83G1PXXIFW4:13:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "fe38b1ff3c7a21ea"
+ },
+ {
+  "pair_id": "HMDTM4VVPXXIFW4:9:model_wrong_ground",
+  "split": "train",
+  "type": "model_wrong_ground",
+  "sha256": "96a5e1a3828bbeec"
+ },
+ {
+  "pair_id": "HQE12YKPPXXIFW4:5:model_false_rejection",
+  "split": "train",
+  "type": "model_false_rejection",
+  "sha256": "4c7396857f3b3a99"
+ },
+ {
+  "pair_id": "H09L33LBPXXIFW4:6:model_false_rejection",
+  "split": "train",
+  "type": "model_false_rejection",
+  "sha256": "999ef8547bd956b5"
+ },
+ {
+  "pair_id": "H20NTFHIPXXIFW4:4:model_false_rejection",
+  "split": "train",
+  "type": "model_false_rejection",
+  "sha256": "e89b244295b296cd"
+ },
+ {
+  "pair_id": "HPE3HK41PXXIFW4:10:model_false_rejection",
+  "split": "train",
+  "type": "model_false_rejection",
+  "sha256": "044760cd44ca0fb5"
+ },
+ {
+  "pair_id": "HL6MZR14PXXIFW4:3:model_false_rejection",
+  "split": "train",
+  "type": "model_false_rejection",
+  "sha256": "0b261d24c3b88c73"
+ },
+ {
+  "pair_id": "HDD89SKTPXXIFW4:22:model_false_allowance",
+  "split": "train",
+  "type": "model_false_allowance",
+  "sha256": "bcdb3c2aa4cbe079"
+ },
+ {
+  "pair_id": "GP8B5GCYPPOPPY5:13:model_false_allowance",
+  "split": "train",
+  "type": "model_false_allowance",
+  "sha256": "1cecdf03cc038df6"
+ },
+ {
+  "pair_id": "GX1ZHNYEPXXIFW4:3:model_false_allowance",
+  "split": "train",
+  "type": "model_false_allowance",
+  "sha256": "297497f929be5b72"
+ },
+ {
+  "pair_id": "HRTC6HMZPXXIFW4:27:model_false_allowance",
+  "split": "train",
+  "type": "model_false_allowance",
+  "sha256": "0d1989fee0ac9b59"
+ },
+ {
+  "pair_id": "GP8B5GCYPPOPPY5:25:model_false_allowance",
+  "split": "train",
+  "type": "model_false_allowance",
+  "sha256": "bd90b35355fc6b9b"
+ },
+ {
+  "pair_id": "HVH400OTPXXIFW4:6:model_outside_input",
+  "split": "train",
+  "type": "model_outside_input",
+  "sha256": "d156c48f8b04174c"
+ },
+ {
+  "pair_id": "HF9MA7ELPXXIFW4:31:model_outside_input",
+  "split": "train",
+  "type": "model_outside_input",
+  "sha256": "6e4839fa851fd9b8"
+ },
+ {
+  "pair_id": "H5V8VS05PXXIFW4:30:model_outside_input",
+  "split": "train",
+  "type": "model_outside_input",
+  "sha256": "675b2d27bf008f18"
+ },
+ {
+  "pair_id": "H7TF3R04PXXIFW4:50:model_outside_input",
+  "split": "train",
+  "type": "model_outside_input",
+  "sha256": "f439d179baa3aa85"
+ }
+]

@@ -1,6 +1,6 @@
 # DPO preference pairs: the refined pipeline
 
-> **Update.** A manual audit of these pairs changed three rules: which passage a swapped citation may use, how the "partially supported" pairs are built, and which ground errors count. The pair counts by type below are from before those changes. See [preference_audit.md](preference_audit.md).
+> **Update.** A manual audit of these pairs changed three rules: which passage a swapped citation may use, how the "partially supported" pairs are built, and which ground errors count. The pair counts by type below are from before those changes. See [preference_audit.md](preference_audit.md). The train model-error pairs have since been built: the final counts are in [dpo.md](dpo.md).
 
 **What this covers.** The changes to how DPO preference pairs are built, now that there is an SFT model to start from. The seed set ([splits_and_preferences.md](splits_and_preferences.md)) paired each target with templated corruptions. This version ties the chosen side to what SFT trained on, adds pairs built from the SFT model's own mistakes, and cuts the set to a fixed budget aimed at the errors measured in [held_out.md](held_out.md).
 
