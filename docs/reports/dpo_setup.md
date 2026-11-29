@@ -1,5 +1,7 @@
 # DPO: the training setup
 
+> **Update.** The session has run. Results are in [dpo.md](dpo.md).
+
 **What this covers.** How experiment E, DPO from the SFT adapter, is configured: what the policy and the reference are, the settings and why, the checks the trainer runs before the first step, and the single GPU session that produces the model. No DPO model has been trained yet. This report fixes the setup before any result exists.
 
 **Result.**
