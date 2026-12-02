@@ -22,12 +22,12 @@ Macro-F1 over the five decision classes:
 | Few-shot | 0.250 | 0.260 | 0.158 |
 | QLoRA SFT | 0.456 | 0.463 | 0.357 |
 | QLoRA SFT, with decision thresholds | 0.544 | 0.507 | 0.440 |
-| SFT then DPO | 0.437 | 0.417 | not run |
-| SFT then DPO, with decision thresholds | 0.509 | 0.482 | not run |
+| SFT then DPO | 0.437 | 0.417 | 0.400 |
+| SFT then DPO, with decision thresholds | 0.509 | 0.482 | 0.418 |
 
 Fine-tuning nearly doubles the score of the frozen model, on held-out test and on the out-of-distribution set. It cuts false allowances on test from 22% to 10%. Its main remaining errors are mixing up 102 and 103, missing 112, and 101. Oversampling the rare grounds did not help once thresholds were applied.
 
-DPO on 4,052 preference pairs did not improve on SFT. It made the model reject far more often (false rejections on test rose from 36% to 69%), and its citations got slightly worse. The OOD set has not been run for it yet.
+DPO on 4,052 preference pairs did not improve on SFT. It made the model reject far more often (false rejections on test rose from 36% to 69%), and its citations got slightly worse. On the OOD set, where most claims carry a 112 rejection, that tilt lifts the greedy score, but SFT with thresholds is still ahead.
 
 The validation score with thresholds is cross-validated. On test and OOD, the thresholds were fitted on validation and applied unchanged.
 

@@ -1,10 +1,11 @@
-# DPO: results on validation and test
+# DPO: results on validation, test and OOD
 
-**What this covers.** Experiment E: DPO from the SFT adapter, trained on 4,052 preference pairs as set up in [dpo_setup.md](dpo_setup.md). It reports the pairs the run built, the training curve, the choice between the final and the halfway adapter, and the scores of the chosen adapter against SFT on validation and test. The OOD set was not generated: the GPU session ended before that step finished.
+**What this covers.** Experiment E: DPO from the SFT adapter, trained on 4,052 preference pairs as set up in [dpo_setup.md](dpo_setup.md). It reports the pairs the run built, the training curve, the choice between the final and the halfway adapter, and the scores of the chosen adapter against SFT on validation, test and the out-of-distribution (OOD) set. The first GPU session ended before the OOD step, so OOD was generated in a second session from the saved adapter.
 
 **Result.**
 
-- **DPO did not improve on SFT.** On test, greedy macro-F1 is 0.417 against 0.463 for SFT (paired difference −0.046, −0.101 to +0.005). With decision thresholds it is 0.482 against 0.507.
+- **DPO did not improve on SFT on validation or test.** On test, greedy macro-F1 is 0.417 against 0.463 for SFT (paired difference −0.046, −0.101 to +0.005). With decision thresholds it is 0.482 against 0.507.
+- **On OOD the picture is mixed.** Greedy macro-F1 is 0.400 against 0.357 (+0.042, −0.012 to +0.099), but with thresholds DPO is behind, 0.418 against 0.440. The OOD set is 58% 112 rejections, which the tilt toward rejecting happens to suit.
 - **It made the model reject far more often, mostly as 103.** On test, false rejections rose from 36% to 69% and false allowances fell from 10% to 4%. The model calls 870 claims 103 where 549 are.
 - **Recall on the rare grounds rose, but precision fell by more.** On test, 101 recall went from 0.07 to 0.20 and 112 from 0.24 to 0.33, while 112 precision dropped from 0.64 to 0.29.
 - **Citations got slightly worse, not better.** Citation precision on test is 0.859 against 0.889, and the share of cited passages that don't exist rose from 0.1% to 0.5%.
@@ -129,6 +130,30 @@ The thresholds recover about as much for DPO as for SFT (+0.065 on test against 
 - **"Partially supported" appears for the first time,** in 11 test outputs. SFT never used it. The 800 pairs aimed at it produced a real but very small change.
 - **The model writes much more.** Completion tokens on test rose from 372,000 to 626,000.
 
+## OOD
+
+1,194 biotech and chemistry claims. Thresholds are the validation ones, applied unchanged.
+
+| Macro-F1 | SFT | DPO |
+| --- | --- | --- |
+| Greedy | 0.357 (0.313–0.404) | 0.400 (0.352–0.449) |
+| With thresholds | 0.440 (0.398–0.482) | 0.418 (0.371–0.466) |
+
+The greedy difference is +0.042 (−0.012 to +0.099), with DPO ahead in 94% of bootstrap resamples.
+
+| Class | OOD support | SFT: predicted, precision, recall | DPO |
+| --- | --- | --- | --- |
+| No rejection | 232 | 423, 0.33, 0.60 | 95, 0.45, 0.19 |
+| 102 | 126 | 335, 0.29, 0.76 | 178, 0.31, 0.44 |
+| 103 | 218 | 119, 0.53, 0.29 | 378, 0.43, 0.75 |
+| 112 | 690 | 322, 0.89, 0.42 | 594, 0.77, 0.67 |
+| 101 | 18 | 6, 0.00, 0.00 | 38, 0.08, 0.17 |
+
+- **The greedy gain comes from 112.** SFT allowed 423 claims where 232 are allowable, and found 42% of the 112 rejections. DPO finds 67% of them. False allowances fall from 29% to 5%.
+- **The cost is the same as on test, and larger.** DPO rejects 81% of the allowable claims, against 40% for SFT.
+- **Thresholds help SFT much more than DPO here** (+0.083 against +0.018). SFT's low validation threshold for 112 (0.38) already recovers the missed 112s, and DPO's high one (0.69) takes some of its own back. So the greedy gain is a shift in the decision prior that thresholds on SFT reach more cheaply.
+- **Citations are worse on OOD too.** Citation precision is 0.891 against 0.933, and 1.6% of cited passages don't exist in the input, against 0.4%.
+
 ## What probably went wrong
 
 These are readings of the numbers above, not tested claims.
@@ -140,12 +165,11 @@ These are readings of the numbers above, not tested claims.
 
 ## Limits
 
-- **No OOD score.** The session stopped during the final adapter's OOD pass. The adapter is saved, and the step takes about an hour on an A100.
+- **The halfway adapter has no OOD score.** The rule only scores the chosen adapter there.
 - **One run, one setting.** β, learning rate and the pair mix were fixed in advance and not tuned. The result says this configuration did not help. It does not say DPO cannot.
 - **24 train model-error pairs were reviewed,** so the interval on their quality is wide.
 
 ## Next
 
-- **Run OOD for the final adapter** to complete the comparison with [held_out.md](held_out.md).
 - **If DPO gets a second run,** the first changes to try are the length option, fewer or shorter rejection-side pairs, and greedy rather than sampled negatives. Each is one change against this run.
 - **Otherwise SFT stays the fine-tuned model** that the prompt-optimization experiments are compared with.
