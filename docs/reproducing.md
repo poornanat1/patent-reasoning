@@ -86,6 +86,7 @@ scripts/run_sft_ablation.sh                                                     
 scripts/run_dpo_negatives.sh                                                         # SFT samples on train, for the model-error DPO pairs
 python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir checkpoints/dpo-smoke
 scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
+scripts/run_dpo_ablation.sh                                                          # two DPO runs on subsets of the pair types, validation only
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:
