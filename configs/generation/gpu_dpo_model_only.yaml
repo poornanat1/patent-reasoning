@@ -1,0 +1,24 @@
+# Pair ablation 2 (model-error pairs only): the adapter of configs/training/dpo_model_only.yaml on the bf16
+# weights, zero-shot prompt, same backend and grammar as the GPU baselines. Validation only.
+name: gpu-dpo-model-only
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    quantization: null  # bf16; vLLM no longer loads bitsandbytes NF4
+    max_model_len: 32768  # Qwen3-8B native context; some OOD prompts exceed 16k
+    batch_size: 256
+    adapter: checkpoints/dpo_model_only/final
+    max_new_tokens: 3072  # past the explanation cap, so a citation loop ends there and still parses
+    constrained: true
+  prompt:
+    shots: []
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_dpo_model_only

@@ -63,13 +63,19 @@ def main() -> None:
     def count(text: str) -> int:
         return len(tokenizer.encode(text, add_special_tokens=False))
 
+    # An ablation drops pair types from train only, so every run shares the same eval pairs.
+    dropped = set(d.get("exclude_train_types") or [])
     built, summary = {}, {}
     for split in ("train", "val"):
-        recs, excluded = records(load_pairs(d["preferences_dir"], split), render, count,
-                                 d["max_tokens"], eos=tokenizer.eos_token)  # fmt: skip
+        pairs = load_pairs(d["preferences_dir"], split)
+        if split == "train":
+            assert dropped <= {x["type"] for x in pairs}, "unknown pair type to exclude"
+            pairs = [x for x in pairs if x["type"] not in dropped]
+        recs, excluded = records(pairs, render, count, d["max_tokens"], eos=tokenizer.eos_token)
         built[split] = recs
         summary[split] = {"pairs": len(recs), "excluded": dict(excluded),
                           "types": dict(Counter(r["type"] for r in recs))}  # fmt: skip
+    summary["train"]["excluded_types"] = sorted(dropped)
     summary["val"]["used_for_eval_loss"] = min(d["eval_pairs"], len(built["val"]))
     (out_dir / "data_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2), flush=True)
