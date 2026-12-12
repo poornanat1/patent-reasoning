@@ -28,7 +28,7 @@ Each report opens with what it covers and its result. They are listed in the ord
 13. [preference_audit.md](reports/preference_audit.md): a manual audit of 87 preference pairs, and the rule changes that remove the ambiguous ones
 14. [dpo_setup.md](reports/dpo_setup.md): how DPO is configured to start from the SFT adapter, the checks before training, and the GPU session plan
 15. [dpo.md](reports/dpo.md): DPO against SFT on validation and test, the checkpoint choice, and why it did not help
-16. [dpo_ablation.md](reports/dpo_ablation.md): the decisions DPO broke, a 102/103 bias in the pairs, and the pair ablation set up to test it
+16. [dpo_ablation.md](reports/dpo_ablation.md): the decisions DPO broke, a 102/103 bias in the pairs, and the pair ablation that tested it
 
 The first three reports were written on early samples, and sft.md on an earlier token limit. The banners at the top of each one point to the current numbers.
 

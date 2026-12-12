@@ -156,7 +156,7 @@ The greedy difference is +0.042 (−0.012 to +0.099), with DPO ahead in 94% of b
 
 ## What probably went wrong
 
-These are readings of the numbers above, not tested claims.
+These are readings of the numbers above, not tested claims. One was tested afterwards: a pair ablation ([dpo_ablation.md](dpo_ablation.md)) found the errors remain when only the model-error pairs are used, at a smaller size.
 
 - **The pairs teach "reject" more than their counts suggest.** The chosen side is a rejection in 85% of pairs. The loss sums log-probability over the whole completion, and a rejection's completion is several times longer than an allowance's (about 100 words against 25 in the pairs). The length option that damps this (`ld_alpha`) was off.
 - **Longer explanations follow from the same thing.** The chosen sides average 108 words, well above the 63 the SFT model writes. Raising their likelihood raises the likelihood of long output in general.
