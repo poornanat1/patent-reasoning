@@ -1,0 +1,10 @@
+{
+  "config": "configs/generation/gpu_dpo_no_templates.yaml",
+  "fitted_on": "val",
+  "thresholds": {
+    "102": 0.1875,
+    "103": 0.8125,
+    "112": 0.75,
+    "101": 0.25
+  }
+}

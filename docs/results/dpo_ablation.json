@@ -1,0 +1,316 @@
+{
+  "split": "val",
+  "examples": 1597,
+  "baselines": {
+    "sft": "configs/generation/gpu_sft.yaml",
+    "dpo": "configs/generation/gpu_dpo.yaml"
+  },
+  "variants": {
+    "no_templates": {
+      "config": "configs/generation/gpu_dpo_no_templates.yaml",
+      "train_pairs": 3452,
+      "steps": 432,
+      "greedy": {
+        "decision": {
+          "examples": 1597,
+          "macro_f1": 0.4401,
+          "exact_match": 0.4665,
+          "false_rejection_rate": 0.5746,
+          "false_allowance_rate": 0.0445,
+          "unreadable_rate": 0.0,
+          "per_class": {
+            "no_rejection": {
+              "support": 362,
+              "predicted": 209,
+              "precision": 0.7368,
+              "recall": 0.4254,
+              "f1": 0.5394
+            },
+            "102": {
+              "support": 564,
+              "predicted": 445,
+              "precision": 0.5978,
+              "recall": 0.4716,
+              "f1": 0.5273
+            },
+            "103": {
+              "support": 476,
+              "predicted": 794,
+              "precision": 0.4673,
+              "recall": 0.7794,
+              "f1": 0.5843
+            },
+            "112": {
+              "support": 309,
+              "predicted": 175,
+              "precision": 0.6114,
+              "recall": 0.3463,
+              "f1": 0.4421
+            },
+            "101": {
+              "support": 118,
+              "predicted": 31,
+              "precision": 0.2581,
+              "recall": 0.0678,
+              "f1": 0.1074
+            }
+          },
+          "macro_f1_ci95": [
+            0.3942,
+            0.4877
+          ]
+        },
+        "faithfulness": {
+          "citation_existence": 0.9953,
+          "invalid_passage_rate": 0.0047,
+          "invalid_reference_rate": 0.0045,
+          "citation_precision": 0.873,
+          "unsupported_assertion_rate": 0.0069,
+          "art_rejection_without_citation_rate": 0.0081,
+          "support_overclaim_rate": 0.0081,
+          "examiner_pin_recall": 0.4722,
+          "examiner_pin_precision": 0.3695
+        }
+      },
+      "vs_dpo": {
+        "baseline": "gpu-dpo",
+        "examples": 1597,
+        "macro_f1": {
+          "difference": 0.0028,
+          "ci95": [
+            -0.0216,
+            0.0265
+          ],
+          "b_better_share": 0.576
+        }
+      },
+      "vs_sft": {
+        "baseline": "gpu-sft",
+        "examples": 1597,
+        "macro_f1": {
+          "difference": -0.0155,
+          "ci95": [
+            -0.0485,
+            0.0225
+          ],
+          "b_better_share": 0.21
+        }
+      },
+      "majority_vote": {
+        "label": "majority vote (all thresholds 0.5)",
+        "macro_f1": 0.4597,
+        "macro_f1_ci95": [
+          0.4078,
+          0.5146
+        ],
+        "per_class_f1": {
+          "no_rejection": 0.5593,
+          "102": 0.5073,
+          "103": 0.6073,
+          "112": 0.4895,
+          "101": 0.1353
+        },
+        "vs_greedy": {
+          "difference": 0.0196,
+          "ci95": [
+            -0.001,
+            0.0414
+          ],
+          "b_better_share": 0.969
+        }
+      },
+      "cross_validated": {
+        "label": "thresholds fitted on the other half",
+        "macro_f1": 0.5171,
+        "macro_f1_ci95": [
+          0.4658,
+          0.5664
+        ],
+        "per_class_f1": {
+          "no_rejection": 0.5904,
+          "102": 0.6408,
+          "103": 0.603,
+          "112": 0.4615,
+          "101": 0.29
+        },
+        "vs_greedy": {
+          "difference": 0.077,
+          "ci95": [
+            0.0446,
+            0.111
+          ],
+          "b_better_share": 1.0
+        },
+        "fold_thresholds": [
+          {
+            "102": 0.1875,
+            "103": 0.5,
+            "112": 0.625,
+            "101": 0.25
+          },
+          {
+            "102": 0.1875,
+            "103": 0.6875,
+            "112": 0.75,
+            "101": 0.1875
+          }
+        ]
+      },
+      "thresholds": "docs/results/dpo_no_templates_thresholds.json"
+    },
+    "model_only": {
+      "config": "configs/generation/gpu_dpo_model_only.yaml",
+      "train_pairs": 1652,
+      "steps": 208,
+      "greedy": {
+        "decision": {
+          "examples": 1597,
+          "macro_f1": 0.4636,
+          "exact_match": 0.4934,
+          "false_rejection_rate": 0.5138,
+          "false_allowance_rate": 0.0567,
+          "unreadable_rate": 0.0,
+          "per_class": {
+            "no_rejection": {
+              "support": 362,
+              "predicted": 246,
+              "precision": 0.7154,
+              "recall": 0.4862,
+              "f1": 0.5789
+            },
+            "102": {
+              "support": 564,
+              "predicted": 502,
+              "precision": 0.5996,
+              "recall": 0.5337,
+              "f1": 0.5647
+            },
+            "103": {
+              "support": 476,
+              "predicted": 698,
+              "precision": 0.5057,
+              "recall": 0.7416,
+              "f1": 0.6014
+            },
+            "112": {
+              "support": 309,
+              "predicted": 164,
+              "precision": 0.6646,
+              "recall": 0.3528,
+              "f1": 0.4609
+            },
+            "101": {
+              "support": 118,
+              "predicted": 25,
+              "precision": 0.32,
+              "recall": 0.0678,
+              "f1": 0.1119
+            }
+          },
+          "macro_f1_ci95": [
+            0.4186,
+            0.5108
+          ]
+        },
+        "faithfulness": {
+          "citation_existence": 0.9961,
+          "invalid_passage_rate": 0.0039,
+          "invalid_reference_rate": 0.005,
+          "citation_precision": 0.887,
+          "unsupported_assertion_rate": 0.0052,
+          "art_rejection_without_citation_rate": 0.0058,
+          "support_overclaim_rate": 0.0058,
+          "examiner_pin_recall": 0.4392,
+          "examiner_pin_precision": 0.3827
+        }
+      },
+      "vs_dpo": {
+        "baseline": "gpu-dpo",
+        "examples": 1597,
+        "macro_f1": {
+          "difference": 0.0263,
+          "ci95": [
+            -0.0026,
+            0.0535
+          ],
+          "b_better_share": 0.964
+        }
+      },
+      "vs_sft": {
+        "baseline": "gpu-sft",
+        "examples": 1597,
+        "macro_f1": {
+          "difference": 0.008,
+          "ci95": [
+            -0.0215,
+            0.042
+          ],
+          "b_better_share": 0.716
+        }
+      },
+      "majority_vote": {
+        "label": "majority vote (all thresholds 0.5)",
+        "macro_f1": 0.4648,
+        "macro_f1_ci95": [
+          0.4208,
+          0.5106
+        ],
+        "per_class_f1": {
+          "no_rejection": 0.6377,
+          "102": 0.5328,
+          "103": 0.6186,
+          "112": 0.4885,
+          "101": 0.0462
+        },
+        "vs_greedy": {
+          "difference": 0.0012,
+          "ci95": [
+            -0.0245,
+            0.0276
+          ],
+          "b_better_share": 0.505
+        }
+      },
+      "cross_validated": {
+        "label": "thresholds fitted on the other half",
+        "macro_f1": 0.5197,
+        "macro_f1_ci95": [
+          0.4681,
+          0.564
+        ],
+        "per_class_f1": {
+          "no_rejection": 0.6207,
+          "102": 0.6191,
+          "103": 0.6191,
+          "112": 0.4559,
+          "101": 0.2839
+        },
+        "vs_greedy": {
+          "difference": 0.0561,
+          "ci95": [
+            0.0188,
+            0.0912
+          ],
+          "b_better_share": 0.997
+        },
+        "fold_thresholds": [
+          {
+            "102": 0.125,
+            "103": 0.75,
+            "112": 0.5625,
+            "101": 0.1875
+          },
+          {
+            "102": 0.25,
+            "103": 0.6875,
+            "112": 0.6875,
+            "101": 0.125
+          }
+        ]
+      },
+      "thresholds": "docs/results/dpo_model_only_thresholds.json"
+    }
+  },
+  "rule": "An ablation adapter replaces the DPO adapter only if its paired interval against it excludes zero on greedy macro-F1 and citation precision is not lower.",
+  "replaced": false
+}

@@ -99,6 +99,8 @@ uv run python scripts/score.py configs/generation/gpu_sft_upweight.yaml --split 
 uv run python scripts/score.py configs/generation/gpu_dpo.yaml --split val --compare configs/generation/gpu_sft.yaml  # DPO against SFT
 uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo.yaml --split val --out docs/results/dpo_thresholds.json
 uv run python scripts/tune_thresholds.py apply configs/generation/gpu_dpo.yaml --split test --thresholds docs/results/dpo_thresholds.json
+uv run python scripts/score.py configs/generation/gpu_dpo_model_only.yaml --split val --compare configs/generation/gpu_dpo.yaml  # a pair ablation against DPO
+uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo_model_only.yaml --split val --out docs/results/dpo_model_only_thresholds.json
 ```
 
 ## Experiment tracking
