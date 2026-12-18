@@ -87,6 +87,8 @@ scripts/run_dpo_negatives.sh                                                    
 python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir checkpoints/dpo-smoke
 scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
 scripts/run_dpo_ablation.sh                                                          # two DPO runs on subsets of the pair types, validation only
+uv pip install "dspy>=3.4" && export ANTHROPIC_API_KEY=...                           # prompt optimization: DSPy, and the reflection model's key
+scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:
@@ -101,6 +103,7 @@ uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo.yaml --s
 uv run python scripts/tune_thresholds.py apply configs/generation/gpu_dpo.yaml --split test --thresholds docs/results/dpo_thresholds.json
 uv run python scripts/score.py configs/generation/gpu_dpo_model_only.yaml --split val --compare configs/generation/gpu_dpo.yaml  # a pair ablation against DPO
 uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo_model_only.yaml --split val --out docs/results/dpo_model_only_thresholds.json
+uv run python scripts/score.py configs/generation/gpu_base_gepa.yaml --split val --compare configs/generation/gpu_base_zero_shot.yaml  # the optimized pipeline
 ```
 
 ## Experiment tracking
