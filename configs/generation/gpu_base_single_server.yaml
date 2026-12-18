@@ -1,0 +1,25 @@
+# A check of the serving path, not an experiment: the zero-shot prompt (Experiment A) as a
+# one-call program through the vLLM server that prompt optimization uses. Its scores should
+# match gpu_base_zero_shot, which runs the same prompt in process.
+name: gpu-base-single-server
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_gepa.sh starts it with these weights
+    base_url: http://localhost:8000/v1
+    served_name: Qwen/Qwen3-8B
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/base_completions.jsonl  # greedy, so a repeat is read back
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  instructions: null
+  threads: 64
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_base_single_server

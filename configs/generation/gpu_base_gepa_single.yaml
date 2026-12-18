@@ -1,0 +1,24 @@
+# The ablation of Experiment C without the pipeline: one call, with the system message GEPA
+# found starting from the zero-shot prompt (configs/optim/gepa_base_single.yaml).
+name: gpu-base-gepa-single
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_gepa.sh starts it with these weights
+    base_url: http://localhost:8000/v1
+    served_name: Qwen/Qwen3-8B
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/base_completions.jsonl  # greedy, so a repeat is read back
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  instructions: configs/prompts/gepa_base_single.json
+  threads: 64
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_base_gepa_single

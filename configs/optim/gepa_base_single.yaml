@@ -1,0 +1,38 @@
+# GEPA over the one-call program on the frozen base model: the same search as
+# gepa_base_modular.yaml, starting from the zero-shot system message. An ablation of the
+# pipeline, at the same number of program runs.
+name: gepa-base-single
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_gepa.sh starts it with these weights
+    base_url: http://localhost:8000/v1
+    served_name: Qwen/Qwen3-8B
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/base_completions.jsonl  # greedy, so a repeat is read back
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  splits_dir: data/processed/splits
+  optimize:
+    # Both sets are drawn from train, with equal numbers per decision class.
+    train_per_class: 40    # 200 examples GEPA draws its reflection minibatches from
+    select_per_class: 30   # 150 examples every accepted candidate is scored on
+    max_metric_calls: 3000  # program runs on one example; the bound on the whole search
+    reflection_minibatch_size: 3
+    num_threads: 32
+    # The model that reads the feedback and writes new instructions. It never sees
+    # validation or test data. The API key is read from ANTHROPIC_API_KEY.
+    reflection:
+      model: anthropic/claude-opus-5-5
+      temperature: 1.0
+      max_tokens: 16000
+    # Cut each passage to this many characters in what the reflection model reads (null:
+    # full passages). The task model always sees the full passages.
+    reflection_passage_chars: null
+    out_dir: data/interim/optim/gepa_base_single
+    instructions_out: configs/prompts/gepa_base_single.json
