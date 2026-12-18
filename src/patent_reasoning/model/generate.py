@@ -77,8 +77,8 @@ class MLXGenerator:
             mx.eval([c.state for c in self._cache])
         return len(self._prefix)
 
-    def logits_processor(self, limitations: list[str]):
-        schema = generation_schema(limitations)
+    def logits_processor(self, limitations: list[str], schema: dict | None = None):
+        schema = dict(schema) if schema is not None else generation_schema(limitations)
         # Compact JSON, the same as ``serialize``: no whitespace between tokens.
         whitespace = None
         if self.grammar_backend == "llguidance":
@@ -94,15 +94,17 @@ class MLXGenerator:
             messages, add_generation_prompt=True, enable_thinking=False, tokenize=True
         )
 
-    def generate(self, messages: list[dict[str, str]], limitations: list[str]) -> Generation:
-        """Generate for one example; ``limitations`` are its input limitations."""
+    def generate(self, messages: list[dict[str, str]], limitations: list[str],
+                 schema: dict | None = None) -> Generation:  # fmt: skip
+        """Generate for one example; ``limitations`` are its input limitations. ``schema``
+        replaces the example's generation schema (the pipeline modules each have their own)."""
         import mlx_lm
         from mlx_lm.models.cache import trim_prompt_cache
 
         tokens = self.prompt_tokens(messages)
         kwargs: dict[str, Any] = {"max_tokens": self.max_new_tokens}
         if self.constrained:
-            kwargs["logits_processors"] = [self.logits_processor(limitations)]
+            kwargs["logits_processors"] = [self.logits_processor(limitations, schema)]
         prompt = tokens
         cached = bool(self._prefix) and tokens[: len(self._prefix)] == self._prefix
         if cached:

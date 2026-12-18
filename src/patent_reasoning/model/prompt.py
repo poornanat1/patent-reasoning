@@ -1,5 +1,6 @@
 """The prompt every variant starts from: a fixed system message and the example input
-rendered as text.
+rendered as text. The pipeline modules (patent_reasoning.optim) render the claim and the art
+with the same functions.
 
 Passages are listed under their ``passage_id``, which is what the model cites, so a citation
 can be checked against the input exactly. Prompt-optimized variants may rewrite the system
@@ -49,13 +50,19 @@ ID>","passage_ids":["<passage ID>"]}],"explanation":"<reasoning>","grounds":[{"s
 "references":["<document ID>"]}],"evidence_status":"supported"}"""
 
 
-def render_input(inp: ExampleInput) -> str:
+def render_claim(inp: ExampleInput) -> str:
+    """The claim, its limitations and its parent claims."""
     lines = [f"Claim {inp.claim.number}:", inp.claim.text.strip(), "", "Limitations of this claim:"]
     lines += [f"{i}. {lim}" for i, lim in enumerate(inp.limitations, 1)] or ["(none of its own)"]
     if inp.parent_claims:
         lines += ["", "Parent claims (nearest first):"]
         lines += [f"Claim {c.number}: {c.text.strip()}" for c in inp.parent_claims]
-    lines += ["", "Cited prior art:"]
+    return "\n".join(lines)
+
+
+def render_art(inp: ExampleInput) -> str:
+    """The cited documents, each passage under its passage ID."""
+    lines = ["Cited prior art:"]
     for doc in inp.prior_art:
         title = f": {doc.title}" if doc.title else ""
         lines.append(f"\nDocument {doc.document_id} ({doc.kind.replace('_', ' ')}){title}")
@@ -64,6 +71,10 @@ def render_input(inp: ExampleInput) -> str:
         for p in doc.passages:
             lines.append(f"[{p.passage_id}] {p.text.strip()}")
     return "\n".join(lines)
+
+
+def render_input(inp: ExampleInput) -> str:
+    return render_claim(inp) + "\n\n" + render_art(inp)
 
 
 def prefix(
