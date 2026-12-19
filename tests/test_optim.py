@@ -36,8 +36,10 @@ class Scripted(client.Client):
                     "passage_ids": [PASSAGE] if self.disclosed else []}
                    for lim in _example().input.limitations]  # fmt: skip
         decision = {"explanation": "because", "grounds": self.grounds, "evidence_status": status}
-        if "scope" in fields:
-            stage, out = "parser", {"scope": "what it needs", "formal_issues": "none"}
+        if "indefinite" in fields:
+            stage, out = "parser", {"indefinite_analysis": "all terms have basis",
+                                    "indefinite": False, "ineligible_analysis": "a machine",
+                                    "ineligible": False}  # fmt: skip
         elif fields == {"claim_mapping"}:
             stage, out = "mapper", {"claim_mapping": mapping}
         elif "claim_mapping" in fields:
@@ -92,9 +94,12 @@ def test_pipeline_runs_three_stages_and_assembles_a_valid_output(scripted):
     systems = [m[0]["content"] for m, _, _ in c.requests]
     assert systems == [modules.PARSER_INSTRUCTIONS, modules.MAPPER_INSTRUCTIONS,
                        modules.ANALYZER_INSTRUCTIONS]  # fmt: skip
-    # The analyzer sees the mapper's citations with their text, not the whole art.
+    # The mapper gets the fixed prompt's input; the analyzer sees the formal check and the
+    # mapper's citations with their text, not the whole art.
+    assert c.requests[1][0][1]["content"] == render_input(e.input)
+    assert modules.MAPPER_INSTRUCTIONS.startswith(SYSTEM)
     analyzer_user = c.requests[2][0][1]["content"]
-    assert f"[{PASSAGE}]" in analyzer_user and "what it needs" in analyzer_user
+    assert f"[{PASSAGE}]" in analyzer_user and "Indefinite (112): no. all terms" in analyzer_user
 
 
 def test_a_formal_rejection_carries_no_mapping(scripted):

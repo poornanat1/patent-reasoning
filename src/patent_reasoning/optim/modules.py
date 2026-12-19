@@ -2,12 +2,17 @@
 
 ``ExaminationPipeline`` splits the one-call task into three stages, each its own model call:
 
-- ``ClaimParser`` reads the claim with its parent claims: what each limitation requires, and
-  any formal problem (indefiniteness, eligibility) that needs no prior art.
-- ``EvidenceMapper`` reads the cited art against that reading and writes the claim mapping:
+- ``ClaimParser`` checks the claim, read with its parent claims, for the formal problems
+  that need no prior art: indefiniteness (112) and eligibility (101).
+- ``EvidenceMapper`` reads the claim against the cited art and writes the claim mapping:
   per limitation, whether it is disclosed, by which document, in which passages.
-- ``RejectionAnalyzer`` sees the claim, the reading and the mapping with the passages it
-  cites, and writes the explanation, the grounds and the evidence status.
+- ``RejectionAnalyzer`` sees the claim, the formal check and the mapping with the passages
+  it cites, and writes the explanation, the grounds and the evidence status.
+
+The mapper's seed instruction is the whole fixed-prompt task description, then "write only
+the mapping". A mapper told only to map marks far fewer limitations as disclosed than the
+same model does when it knows a decision follows, and the pipeline then allows most claims
+(docs/reports/gepa.md).
 
 The three outputs are assembled into the same JSON every other variant writes, so the same
 scoring applies. ``SingleCall`` is the fixed-prompt task as a one-module program: with its
@@ -38,41 +43,38 @@ from patent_reasoning.schema import PRIOR_ART_STATUTES, ExampleInput
 GROUNDS = SYSTEM[SYSTEM.index("Grounds:") : SYSTEM.index("A claim can have several grounds.")]
 
 PARSER_INSTRUCTIONS = """\
-You are a USPTO patent examiner reading one claim before comparing it with the prior art. You \
-are given the claim, its limitations as a numbered list, and the claims it depends on.
+You are a USPTO patent examiner checking one claim for formal problems, before any prior art \
+is considered. You are given the claim, its limitations as a numbered list, and the claims it \
+depends on.
 
-Write two things:
-- "scope": what the claim requires. For each numbered limitation, say in plain words what a \
-reference would have to show to disclose it, reading it together with the parent claims. Keep \
-the claim's own terms and do not add requirements it does not state.
-- "formal_issues": problems with the claim itself, apart from any prior art: a term with no \
-antecedent basis in the claim or its parents, a scope that can't be determined, or subject \
-matter that is an abstract idea, a law of nature, or software or a signal per se. Write "none" \
-if you see none.
+Check two things:
+- Indefiniteness (35 U.S.C. 112): a term introduced with "the" or "said" that neither this \
+claim nor its parent claims introduced earlier; a relative term with nothing to measure it \
+against; a limitation whose scope can't be determined; a claim that depends on itself or on a \
+missing claim.
+- Eligibility (35 U.S.C. 101): a claim to an abstract idea (a mathematical method, a way of \
+organizing human activity, a mental process) without significantly more; software, data or a \
+signal per se, not tied to a machine; a law of nature or natural phenomenon.
+
+For each, write a short analysis that quotes the words at issue, then the verdict. Most claims \
+have neither problem.
 
 Answer with one JSON object:
-{"scope":"<what the claim requires>","formal_issues":"<problems, or none>"}"""
+{"indefinite_analysis":"<analysis>","indefinite":false,"ineligible_analysis":"<analysis>",\
+"ineligible":false}"""
 
-MAPPER_INSTRUCTIONS = """\
-You are a USPTO patent examiner comparing one claim with the prior art cited in the \
-application. You are given the claim, a reading of its scope, and passages from the cited art, \
-each under its passage ID.
+MAPPER_INSTRUCTIONS = (
+    SYSTEM
+    + """
 
-Write one entry per listed limitation of this claim, in order:
-- "limitation": the limitation, quoted exactly.
-- "disclosed": whether the cited art discloses or suggests it. If the passages don't show a \
-limitation, say false rather than assume it.
-- "document_id": the reference that discloses it (null if none).
-- "passage_ids": the passages of that reference that show it ([] if none).
-
-Cite only document IDs and passage IDs that appear in the input. Answer with one JSON object:
-{"claim_mapping":[{"limitation":"<text of the claim>","disclosed":true,"document_id":"<document \
-ID>","passage_ids":["<passage ID>"]}]}"""
+This is the first step: write only the "claim_mapping" now, as {"claim_mapping":[...]}. The \
+explanation, the grounds and the evidence status are written in a second step."""
+)
 
 ANALYZER_INSTRUCTIONS = (
     """\
 You are a USPTO patent examiner writing the first office action for one claim. You are given \
-the claim, a reading of its scope and formal issues, the documents cited in the application, \
+the claim, a check of the claim for formal problems, the documents cited in the application, \
 and an evidence mapping: for each limitation, whether the cited art discloses it, the \
 reference, and the passages. Decide whether the claim is rejected, and on what grounds.
 
@@ -80,8 +82,11 @@ reference, and the passages. Decide whether the claim is rejected, and on what g
     + GROUNDS
     + """\
 A claim can have several grounds. An empty list of grounds means no rejection: the claim is \
-allowable over the cited art. Reject only when the mapping supports it; if it doesn't show a \
-limitation, say so rather than assume it.
+allowable over the cited art. If the formal check found the claim indefinite, include a 112 \
+ground; if it found it ineligible, include a 101 ground. When the mapping shows every \
+limitation disclosed by the same document, the ground is 102 over that document. Use 103 when \
+the limitations are spread over more than one document. Make a 102 or 103 rejection only when \
+the mapping supports it; if it doesn't show a limitation, say so rather than assume it.
 
 Answer with one JSON object, fields in this order:
 - "explanation": your reasoning for the decision, in terms of the mapping and the passages.
@@ -99,10 +104,12 @@ PARSER_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "properties": {
-        "scope": {"type": "string", "minLength": 1, "maxLength": 1600},
-        "formal_issues": {"type": "string", "minLength": 1, "maxLength": 800},
+        "indefinite_analysis": {"type": "string", "minLength": 1, "maxLength": 600},
+        "indefinite": {"type": "boolean"},
+        "ineligible_analysis": {"type": "string", "minLength": 1, "maxLength": 600},
+        "ineligible": {"type": "boolean"},
     },
-    "required": ["scope", "formal_issues"],
+    "required": ["indefinite_analysis", "indefinite", "ineligible_analysis", "ineligible"],
 }
 ANALYZER_FIELDS = tuple(f for f in FIELD_ORDER if f != "claim_mapping")
 MAX_TOKENS = {"parser": 1024, "mapper": 2048, "analyzer": 1536, "single": 3072}
@@ -171,20 +178,21 @@ class GrammarPredict(dspy.Predict):
 
 class ParseClaim(dspy.Signature):
     claim: str = dspy.InputField(desc="the claim, its limitations and its parent claims")
-    scope: str = dspy.OutputField(desc="what each limitation requires")
-    formal_issues: str = dspy.OutputField(desc="indefiniteness or eligibility problems, or none")
+    indefinite_analysis: str = dspy.OutputField(desc="the 112 analysis")
+    indefinite: bool = dspy.OutputField()
+    ineligible_analysis: str = dspy.OutputField(desc="the 101 analysis")
+    ineligible: bool = dspy.OutputField()
 
 
 class MapEvidence(dspy.Signature):
     claim: str = dspy.InputField(desc="the claim, its limitations and its parent claims")
-    scope: str = dspy.InputField(desc="the reading of the claim from the first stage")
     prior_art: str = dspy.InputField(desc="the cited documents and their passages")
     claim_mapping: list = dspy.OutputField(desc="one entry per limitation")
 
 
 class AnalyzeRejection(dspy.Signature):
     claim: str = dspy.InputField(desc="the claim, its limitations and its parent claims")
-    reading: str = dspy.InputField(desc="scope and formal issues from the first stage")
+    formal_check: str = dspy.InputField(desc="the 112 and 101 check from the first stage")
     evidence: str = dspy.InputField(desc="the cited documents and the mapping with its passages")
     explanation: str = dspy.OutputField()
     grounds: list = dspy.OutputField()
@@ -199,8 +207,17 @@ class Examine(dspy.Signature):
     evidence_status: str = dspy.OutputField()
 
 
-def render_reading(scope: str, formal_issues: str) -> str:
-    return f"Reading of the claim:\n{scope.strip()}\n\nFormal issues:\n{formal_issues.strip()}"
+def render_formal_check(check) -> str:
+    """The first stage's verdicts and analyses, as the analyzer reads them."""
+
+    def line(name: str, found: bool, analysis: str) -> str:
+        return f"- {name}: {'yes' if found else 'no'}. {analysis.strip()}"
+
+    return "\n".join([
+        "Formal check:",
+        line("Indefinite (112)", check.indefinite, check.indefinite_analysis),
+        line("Ineligible (101)", check.ineligible, check.ineligible_analysis),
+    ])  # fmt: skip
 
 
 def render_evidence(inp: ExampleInput, mapping: list[dict]) -> str:
@@ -254,12 +271,9 @@ class EvidenceMapper(dspy.Module):
         self.max_tokens = max_tokens
         self.predict = GrammarPredict(MapEvidence.with_instructions(MAPPER_INSTRUCTIONS))
 
-    def forward(self, inp: ExampleInput, scope: str):
-        claim, art = render_claim(inp), render_art(inp)
-        reading = f"Reading of the claim:\n{scope.strip()}"
-        return self.predict(claim=claim, scope=scope, prior_art=render_art(_shortened(inp)),
-                            _user=f"{claim}\n\n{reading}\n\n{art}",
-                            _schema=mapper_schema(inp.limitations),
+    def forward(self, inp: ExampleInput):
+        return self.predict(claim=render_claim(inp), prior_art=render_art(_shortened(inp)),
+                            _user=render_input(inp), _schema=mapper_schema(inp.limitations),
                             _max_tokens=self.max_tokens, _stage="mapper")  # fmt: skip
 
 
@@ -269,13 +283,12 @@ class RejectionAnalyzer(dspy.Module):
         self.max_tokens = max_tokens
         self.predict = GrammarPredict(AnalyzeRejection.with_instructions(ANALYZER_INSTRUCTIONS))
 
-    def forward(self, inp: ExampleInput, scope: str, formal_issues: str, mapping: list[dict]):
+    def forward(self, inp: ExampleInput, formal_check: str, mapping: list[dict]):
         claim = render_claim(inp)
-        reading = render_reading(scope, formal_issues)
         evidence = render_evidence(inp, mapping)
-        return self.predict(claim=claim, reading=reading,
+        return self.predict(claim=claim, formal_check=formal_check,
                             evidence=render_evidence(_shortened(inp), mapping),
-                            _user=f"{claim}\n\n{reading}\n\n{evidence}",
+                            _user=f"{claim}\n\n{formal_check}\n\n{evidence}",
                             _schema=analyzer_schema(inp.limitations),
                             _max_tokens=self.max_tokens, _stage="analyzer")  # fmt: skip
 
@@ -304,12 +317,11 @@ class ExaminationPipeline(dspy.Module):
     def forward(self, inp: ExampleInput):
         calls: list[client.Completion] = []
         try:
-            reading, done = self.parser(inp=inp)
+            check, done = self.parser(inp=inp)
             calls.append(done)
-            mapped, done = self.mapper(inp=inp, scope=reading.scope)
+            mapped, done = self.mapper(inp=inp)
             calls.append(done)
-            decided, done = self.analyzer(inp=inp, scope=reading.scope,
-                                          formal_issues=reading.formal_issues,
+            decided, done = self.analyzer(inp=inp, formal_check=render_formal_check(check),
                                           mapping=mapped.claim_mapping)  # fmt: skip
             calls.append(done)
         except StageError as e:
