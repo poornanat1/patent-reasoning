@@ -7,10 +7,11 @@
 - **The task is split into three model calls:** `ClaimParser` reads the claim, `EvidenceMapper` maps each limitation to passages, `RejectionAnalyzer` decides the grounds. Their outputs are assembled into the same JSON every other variant writes, so the same scoring applies.
 - **Everything except the instructions is held fixed:** the same input, the same rendering of claim and art, greedy decoding with thinking off, and the same grammar, split by stage.
 - **GEPA rewrites only the three system messages,** one stage at a time, from written feedback.
+- **The model that rewrites them is Qwen3-8B itself.** No stronger model takes part, so the comparison stays between two ways of improving the same model.
 - **The feedback comes from the existing checks.** Each example gets a score from its decision, its citations and its agreement with the examiner's pin cites, and text that names the examiner's decision, the examiner's reasoning and each bad citation by ID.
 - **GEPA reads train examples only.** Validation stays untouched, so the optimized prompt is compared on validation on the same terms as SFT and DPO.
 - **The loop runs end to end** with a scripted model, and both programs produce valid outputs on four train examples with the local 4-bit model. No score here means anything yet.
-- **Not yet run on the GPU.** The vLLM server flags and the throughput under 32 threads are unverified until the session below runs.
+- **The serving path is checked.** On 64 validation claims the server received the same prompts as the in-process zero-shot run and gave the same decision on 62. A 260-run trial of the search took under 5 minutes. The full session below has not finished.
 
 Pipelines:
 
@@ -70,13 +71,16 @@ Each stage is told about the part it controls. The parser gets the decision feed
 | Examples to select on | 150 from train, 30 per class | Every accepted candidate is scored on all of them |
 | Sampling | One claim per application, no application in both sets | Claims of one application share art and an examiner |
 | Budget | 3,000 program runs on one example | Bounds the search: 20 full passes over the selection set |
-| Reflection model | Claude Opus 5.5, temperature 1.0 | GEPA needs a strong model to turn feedback into instructions |
+| Reflection model | Qwen3-8B, the same server, temperature 0.7, thinking off | The optimization uses no model but the one it optimizes |
+| Passages shown to the reflection model | First 240 characters of each | Three examples must fit its 32k context |
 | Threads | 32 | The server batches them |
 | Seed | 42 | |
 
-- **The reflection model sees train examples only:** inputs, the model's outputs, and the feedback above. It never sees validation, test or OOD data.
+- **The reflection model sees train examples only:** inputs with shortened passages, the model's outputs, and the feedback above. It never sees validation, test or OOD data.
+- **Why not a stronger reflection model.** GEPA is usually run with one, and it would likely write better instructions. It would also bring in knowledge the 8B model does not have, and the result would no longer show what this model can do with a better prompt. Fine-tuning gets no outside model either.
+- **Thinking is off for reflection.** DSPy asks the reflection model for JSON under a grammar, which leaves no room for a thinking block.
 - **The result is the candidate with the best mean score on the selection set.** Its instructions are written to `configs/prompts/` and committed.
-- **Tracked for the efficiency comparison:** program runs, task-model calls and tokens, reflection calls, tokens and cost, and wall time, in `result.json` and MLflow.
+- **Tracked for the efficiency comparison:** program runs, task-model calls and tokens, reflection calls and tokens, and wall time, in `result.json` and MLflow.
 
 **How it will be read.** Fixed before running:
 
@@ -95,7 +99,7 @@ Each stage is told about the part it controls. The parser gets the decision feed
 3. GEPA over the pipeline, then validation with its instructions.
 4. GEPA over the one-call prompt, then validation with its instruction.
 
-Every step resumes. Time is not estimated here: a program run is three model calls, and their speed under concurrent requests has not been measured.
+Every step resumes. From the trial, the full session should take about three hours.
 
 ## Limits
 
@@ -105,4 +109,4 @@ Every step resumes. Time is not estimated here: a program run is three model cal
 - **The selection set is 150 examples.** Two candidates a few points apart on it are not distinguishable, and the winner's score on it is optimistic.
 - **The pipeline spends more model calls per claim** than every other variant: three against one. The comparison holds the input fixed, not the compute. The efficiency comparison reports the difference.
 - **One search, one seed.** GEPA is stochastic through the reflection model, so a second run would give different instructions.
-- **Train examples leave the machine.** The reflection model is an API. The data is public USPTO records.
+- **The reflection model is small.** An 8B model without thinking may write weak or bloated instructions, and it reads shortened passages. A null result here says less about GEPA than about GEPA with this reflector.

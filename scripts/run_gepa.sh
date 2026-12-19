@@ -11,10 +11,11 @@
 #
 # GEPA reads train examples only. Test and OOD are not generated here.
 #
-# Needs: the pinned environment plus `uv pip install "dspy>=3.4"`, data/processed/splits/
-# copied over, and ANTHROPIC_API_KEY set for the reflection model (configs/optim/). Every
-# step resumes, so rerun after a stop. Afterwards, copy back data/interim/generations/,
-# data/interim/optim/, configs/prompts/ and mlflow.db.
+# GEPA's reflection model is the same server: Qwen3-8B rewrites its own instructions.
+#
+# Needs: the pinned environment plus `uv pip install "dspy>=3.4"`, and data/processed/splits/
+# copied over. Every step resumes, so rerun after a stop. Afterwards, copy back
+# data/interim/generations/, data/interim/optim/, configs/prompts/ and mlflow.db.
 #
 # Usage: nohup scripts/run_gepa.sh > run_gepa.log 2>&1 &
 set -euo pipefail

@@ -87,7 +87,7 @@ scripts/run_dpo_negatives.sh                                                    
 python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir checkpoints/dpo-smoke
 scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
 scripts/run_dpo_ablation.sh                                                          # two DPO runs on subsets of the pair types, validation only
-uv pip install "dspy>=3.4" && export ANTHROPIC_API_KEY=...                           # prompt optimization: DSPy, and the reflection model's key
+uv pip install "dspy>=3.4"                                                           # prompt optimization: DSPy with GEPA
 scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations
 ```
 

@@ -25,14 +25,21 @@ params:
     max_metric_calls: 3000  # program runs on one example; the bound on the whole search
     reflection_minibatch_size: 3
     num_threads: 32
-    # The model that reads the feedback and writes new instructions. It never sees
-    # validation or test data. The API key is read from ANTHROPIC_API_KEY.
+    # The model that reads the feedback and writes new instructions: the same frozen Qwen3-8B,
+    # through the same server, so the optimization uses no model but the one it optimizes. It
+    # is sampled, with thinking off: DSPy asks for JSON under a grammar, which leaves no room
+    # for a thinking block. It never sees validation or test data.
     reflection:
-      model: anthropic/claude-opus-5-5
-      temperature: 1.0
-      max_tokens: 16000
-    # Cut each passage to this many characters in what the reflection model reads (null:
-    # full passages). The task model always sees the full passages.
-    reflection_passage_chars: null
+      model: openai/Qwen/Qwen3-8B
+      api_base: http://localhost:8000/v1
+      api_key: local
+      temperature: 0.7
+      top_p: 0.8
+      max_tokens: 4096
+      cache: false
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+    # Cut each passage to this many characters in what the reflection model reads, so three
+    # examples fit its 32k context. The task model always sees the full passages.
+    reflection_passage_chars: 240
     out_dir: data/interim/optim/gepa_base_single
     instructions_out: configs/prompts/gepa_base_single.json
