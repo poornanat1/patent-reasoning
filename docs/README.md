@@ -30,7 +30,7 @@ Each report opens with what it covers and its result. They are listed in the ord
 15. [dpo.md](reports/dpo.md): DPO against SFT on validation and test, the checkpoint choice, and why it did not help
 16. [dpo_ablation.md](reports/dpo_ablation.md): the decisions DPO broke, a 102/103 bias in the pairs, and the pair ablation that tested it
 17. [gepa_setup.md](reports/gepa_setup.md): the three-module DSPy pipeline, the per-example score and feedback for GEPA, and the optimization plan
-18. [gepa.md](reports/gepa.md): GEPA on the frozen base model, which did not beat the zero-shot prompt
+18. [gepa.md](reports/gepa.md): GEPA on the frozen base model: the optimized pipeline beats zero-shot and few-shot, and stays far below SFT
 
 The first three reports were written on early samples, and sft.md on an earlier token limit. The banners at the top of each one point to the current numbers.
 

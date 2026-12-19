@@ -20,7 +20,7 @@ Macro-F1 over the five decision classes:
 | --- | --- | --- | --- |
 | Zero-shot | 0.237 | 0.270 | 0.165 |
 | Few-shot | 0.250 | 0.260 | 0.158 |
-| DSPy pipeline with GEPA | 0.202 | | |
+| DSPy pipeline with GEPA | 0.307 | | |
 | QLoRA SFT | 0.456 | 0.463 | 0.357 |
 | QLoRA SFT, with decision thresholds | 0.544 | 0.507 | 0.440 |
 | SFT then DPO | 0.437 | 0.417 | 0.400 |
@@ -30,7 +30,7 @@ Fine-tuning nearly doubles the score of the frozen model, on held-out test and o
 
 DPO on 4,052 preference pairs did not improve on SFT. It made the model reject far more often (false rejections on test rose from 36% to 69%), and its citations got slightly worse. On the OOD set, where most claims carry a 112 rejection, that tilt lifts the greedy score, but SFT with thresholds is still ahead.
 
-Prompt optimization did not help the frozen model. A three-stage DSPy pipeline, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model, scores below the zero-shot prompt, and GEPA found no better one-call prompt than the hand-written one. Its test and OOD scores are still to come.
+Prompt optimization helps the frozen model, and much less than fine-tuning. A three-stage DSPy pipeline, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model, beats zero-shot and few-shot on validation by learning to predict 112 and 101, at the cost of more false rejections. GEPA found no better one-call prompt than the hand-written one. Test and OOD scores are still to come.
 
 The validation score with thresholds is cross-validated. On test and OOD, the thresholds were fitted on validation and applied unchanged.
 

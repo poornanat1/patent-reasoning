@@ -1,6 +1,6 @@
 # Prompt optimization: the pipeline, the feedback and the GEPA setup
 
-> **Update.** The session has run. Results are in [gepa.md](gepa.md).
+> **Update.** The session has run. Results are in [gepa.md](gepa.md). The first pipeline failed and its stages were changed: the table below describes the fixed version, and gepa.md says what changed and why.
 
 **What this covers.** How experiment C is built: the examination task as three DSPy modules, the per-example score and written feedback GEPA optimizes against, and the single GPU session that runs the optimization. Nothing has been optimized yet. This report fixes the setup, and how the result will be read, before any result exists.
 
@@ -26,9 +26,9 @@ Pipelines:
 
 | Stage | Reads | Writes |
 | --- | --- | --- |
-| `ClaimParser` | The claim, its limitations, its parent claims | `scope`: what each limitation requires. `formal_issues`: indefiniteness or eligibility problems, or "none" |
-| `EvidenceMapper` | The claim, the scope, every cited document and passage | `claim_mapping`: per limitation, whether it is disclosed, the document and the passages |
-| `RejectionAnalyzer` | The claim, the scope and formal issues, the list of documents, the mapping with the text of the passages it cites | `explanation`, `grounds`, `evidence_status` |
+| `ClaimParser` | The claim, its limitations, its parent claims | A formal check: an analysis and a yes or no verdict for indefiniteness (112) and for eligibility (101) |
+| `EvidenceMapper` | The claim and every cited document and passage, exactly as the one-call prompt shows them | `claim_mapping`: per limitation, whether it is disclosed, the document and the passages |
+| `RejectionAnalyzer` | The claim, the formal check, the list of documents, the mapping with the text of the passages it cites | `explanation`, `grounds`, `evidence_status` |
 
 - **The analyzer does not reread the art.** It sees only the passages the mapper cited. A limitation the mapper missed stays missed, which makes the mapper's instruction worth optimizing.
 - **The grammar is the one-call grammar, cut in two.** The mapper writes one entry per limitation, in order, quoting it exactly. The analyzer has the same three decision shapes as before, with the reference counts per statute. The parser writes two strings with length caps.
