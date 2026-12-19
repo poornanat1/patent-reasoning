@@ -241,3 +241,16 @@ def test_gepa_rewrites_an_instruction_and_keeps_the_better_program(scripted):
     scores = best.detailed_results.val_aggregate_scores
     assert scores[0] < 0.5 and max(scores) == 1.0
     assert "ANTICIPATED" in modules.get_instructions(best)["analyzer.predict"]
+
+
+def test_server_failure_is_an_unreadable_output_and_not_cached(monkeypatch):
+    class Response:
+        status_code, text = 500, "Internal server error"
+
+    c = client.VLLMServerClient("http://localhost:1/v1", "m")
+    posts = []
+    monkeypatch.setattr(c._session, "post", lambda *a, **k: posts.append(1) or Response())
+    done = c.complete([{"role": "user", "content": "x"}], None, 8)
+    assert (done.text, done.finish_reason, len(posts)) == ("", "error", 2)
+    c.complete([{"role": "user", "content": "x"}], None, 8)
+    assert len(posts) == 4 and c.usage["calls"] == 0

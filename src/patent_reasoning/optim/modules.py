@@ -147,7 +147,8 @@ def analyzer_schema(limitations: list[str]) -> dict:
 
 
 class StageError(Exception):
-    """A stage's output that isn't the JSON object it was asked for (cut off at the limit)."""
+    """A stage's output that isn't the JSON object it was asked for: cut off at the limit, or
+    the server gave none."""
 
     def __init__(self, stage: str, completion: client.Completion):
         super().__init__(f"{stage}: unreadable output")
@@ -300,7 +301,7 @@ def _prediction(text: str, calls: list[client.Completion], error: str | None = N
         prompt_tokens=sum(c.prompt_tokens for c in calls),
         completion_tokens=sum(c.completion_tokens for c in calls),
         seconds=sum(c.seconds for c in calls),
-        finish_reason="length" if any(c.finish_reason == "length" for c in calls) else "stop",
+        finish_reason=next((c.finish_reason for c in calls if c.finish_reason != "stop"), "stop"),
     )  # fmt: skip
 
 

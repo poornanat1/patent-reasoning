@@ -29,7 +29,7 @@ class Completion:
     prompt_tokens: int
     completion_tokens: int
     seconds: float
-    finish_reason: str  # "stop" or "length"
+    finish_reason: str  # "stop", "length", or "error" when the server gave no output
 
 
 class Client:
@@ -68,6 +68,8 @@ class Client:
                 self.usage["cached_calls"] += 1
                 return hit
         done = self._complete(messages, schema, max_tokens)
+        if done.finish_reason == "error":
+            return done  # not remembered: a server failure is not the model's answer
         with self._lock:
             self._cache[key] = done
             self.usage["calls"] += 1
@@ -110,6 +112,13 @@ class VLLMServerClient(Client):
             body["structured_outputs"] = {"json": compact(schema), "disable_any_whitespace": True}
         start = time.perf_counter()
         response = self._session.post(self.url, json=body, timeout=self.timeout)
+        if response.status_code == 500:
+            # The server ends a request whose sampled token its grammar rejects. Decoding is
+            # greedy, so asking again fails the same way: the request has no output.
+            response = self._session.post(self.url, json=body, timeout=self.timeout)
+            if response.status_code == 500:
+                print(f"vLLM server 500 twice, no output: {response.text[:200]}", flush=True)
+                return Completion("", 0, 0, time.perf_counter() - start, "error")
         if response.status_code != 200:
             raise RuntimeError(f"vLLM server {response.status_code}: {response.text[:500]}")
         data = response.json()
