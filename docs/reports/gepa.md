@@ -1,6 +1,6 @@
 # Prompt optimization: GEPA on the frozen base model
 
-**What this covers.** The result of experiment C: a three-stage DSPy pipeline on frozen Qwen3-8B, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model. The setup is in [gepa_setup.md](gepa_setup.md). Validation only, 1,597 claims.
+**What this covers.** The result of experiment C: a three-stage DSPy pipeline on frozen Qwen3-8B, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model. The setup is in [gepa_setup.md](gepa_setup.md). Everything was chosen on validation (1,597 claims); test and OOD were scored once, afterwards.
 
 **Result.**
 
@@ -8,6 +8,7 @@
 - **The pipeline gives +0.028 and GEPA another +0.042.** Both gains are clear of zero.
 - **The gain is 112 and 101.** GEPA rewrote only the formal check, and the model now predicts those two grounds, which the frozen model otherwise never does.
 - **It costs false rejections:** 58% of allowable claims are rejected, against 51% for zero-shot.
+- **It holds on test and OOD:** 0.310 on test and 0.252 on OOD, above zero-shot and few-shot on both, below SFT on both.
 - **GEPA found no better one-call prompt.** It tried 17 rewrites of the zero-shot prompt and kept the original.
 - **The first pipeline failed** (0.198). Two instruction faults caused it, both found and fixed on train examples.
 
@@ -43,6 +44,33 @@ F1 per class:
 
 - **GEPA's pipeline flags too much.** It predicts 112 for 428 claims (309 have it) and 101 for 421 (118 have it).
 - **On 101 it beats SFT** (0.15 against 0.03), since SFT almost never predicts 101.
+
+## Test and OOD
+
+Macro-F1, with the instructions chosen on validation:
+
+| Qwen3-8B | Test (1,627 claims) | OOD (1,194 claims) |
+| --- | --- | --- |
+| Zero-shot | 0.270 | 0.165 |
+| Few-shot | 0.260 | 0.158 |
+| **Pipeline, GEPA instructions (C)** | **0.310** | **0.252** |
+| QLoRA SFT | 0.463 | 0.357 |
+
+| C against | Test | OOD |
+| --- | --- | --- |
+| Zero-shot | +0.040 (0.012 to 0.065) | +0.087 (0.062 to 0.113) |
+| Few-shot | +0.051 (0.017 to 0.083) | +0.094 (0.065 to 0.122) |
+| SFT | −0.153 (−0.220 to −0.084) | −0.106 (−0.152 to −0.066) |
+
+| C | False rejections | False allowances | Citation precision | 112 F1 | 101 F1 |
+| --- | --- | --- | --- | --- | --- |
+| Test | 0.51 | 0.19 | 0.903 | 0.22 | 0.13 |
+| OOD | 0.63 | 0.36 | 0.857 | 0.42 | 0.04 |
+
+- **The gain is again 112 and 101.** Zero-shot scores 0.00 on both, on both splits.
+- **The gain is largest on OOD,** where 690 of 1,194 claims carry a 112 rejection.
+- **101 is still over-flagged:** 408 predicted on test (95 have it), 344 on OOD (18 have it).
+- **One test claim has no output.** The vLLM grammar rejected the model's token in the mapper call, every time. It counts as an unreadable output.
 
 ## The search
 
@@ -86,4 +114,4 @@ On those train claims the fix took macro-F1 from 0.194 to 0.259, level with the 
 - **The reflection model is the 8B model itself, without thinking.** A stronger one would likely do more. That was excluded on purpose, to keep the comparison within one model.
 - **The seed instructions were fixed by hand** after seeing the first pipeline fail, using train examples.
 - **One search per program, one seed.**
-- **Validation only.** Test and OOD scores for C come with the final benchmark.
+- **Test and OOD cover C only.** The seed pipeline and the one-call GEPA prompt were run on validation only.

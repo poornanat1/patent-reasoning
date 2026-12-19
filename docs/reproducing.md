@@ -88,7 +88,7 @@ python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir ch
 scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
 scripts/run_dpo_ablation.sh                                                          # two DPO runs on subsets of the pair types, validation only
 uv pip install "dspy>=3.4"                                                           # prompt optimization: DSPy with GEPA
-scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations
+scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations, then C on test and OOD
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:

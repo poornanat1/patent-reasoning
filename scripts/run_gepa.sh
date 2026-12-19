@@ -2,14 +2,16 @@
 # On the GPU machine: prompt optimization of the frozen base model with GEPA, on one A100.
 #
 # Starts a vLLM server for Qwen3-8B (bf16, the same weights and grammar backend the
-# fixed-prompt variants use in process), then, on validation only:
+# fixed-prompt variants use in process), then, on validation:
 #
 #   1. the zero-shot prompt through the server      (check: should match gpu_base_zero_shot)
 #   2. the three-stage pipeline, seed instructions  (where GEPA starts)
 #   3. GEPA over the pipeline, then its result      (Experiment C)
 #   4. GEPA over the one-call prompt, then its result (the ablation without the pipeline)
 #
-# GEPA reads train examples only. Test and OOD are not generated here.
+#   5. Experiment C on test and OOD, with the instructions already fixed
+#
+# GEPA reads train examples only.
 #
 # GEPA's reflection model is the same server: Qwen3-8B rewrites its own instructions.
 #
@@ -51,4 +53,8 @@ step "gpu_base_gepa val"
 python scripts/run_program.py configs/generation/gpu_base_gepa.yaml --split val
 step "gpu_base_gepa_single val"
 python scripts/run_program.py configs/generation/gpu_base_gepa_single.yaml --split val
+for split in test ood_test; do
+  step "gpu_base_gepa $split"
+  python scripts/run_program.py configs/generation/gpu_base_gepa.yaml --split "$split"
+done
 step done

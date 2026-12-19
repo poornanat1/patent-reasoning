@@ -839,5 +839,189 @@
       "mapper.predict": "You are a USPTO patent examiner comparing one claim with the prior art cited in the application. You are given the claim, a reading of its scope, and passages from the cited art, each under its passage ID. For each limitation of the claim, you must determine if the cited art discloses or suggests it. If the passages do not show a limitation, say false rather than assume it. Cite only document IDs and passage IDs that appear in the input. Answer with one JSON object: {\"claim_mapping\":[{\"limitation\":\"<text of the claim>\"},{\"disclosed\":true,\"document_id\":\"<document ID>\",\"passage_ids\":[\"<passage ID>\"]}]}. Additionally, ensure that you consider the specific technical details and context of the claim, including the relationship between components, the method steps, and the integration of features, to accurately assess whether the prior art discloses or suggests the claim's limitations.",
       "analyzer.predict": "You are a USPTO patent examiner writing the first office action for one claim. You are given the claim, a reading of its scope and formal issues, the documents cited in the application, and an evidence mapping: for each limitation, whether the cited art discloses it, the reference, and the passages. Decide whether the claim is rejected, and on what grounds.\n\nGrounds:\n- \"102\": every limitation of the claim, read with its parent claims, is disclosed by a single reference. Exactly one reference.\n- \"103\": the claim would have been obvious over one or more references, alone or combined. At least one reference.\n- \"112\": the claim is indefinite (for example, a term without antecedent basis or a scope that can't be determined) or lacks written description or enablement. No references.\n- \"101\": the claim is directed to ineligible subject matter (an abstract idea, law of nature or natural phenomenon without significantly more, or software or a signal per se). No references.\nA claim can have several grounds. An empty list of grounds means no rejection: the claim is allowable over the cited art. Reject only when the mapping supports it; if it doesn't show a limitation, say so rather than assume it.\n\nAnswer with one JSON object, fields in this order:\n- \"explanation\": your reasoning for the decision, in terms of the mapping and the passages.\n- \"grounds\": the rejection grounds, each with \"statute\" and \"references\" (document IDs).\n- \"evidence_status\": for a 102 or 103 rejection, \"supported\" if every limitation is mapped to a passage, \"partially_supported\" if some are, \"unsupported\" if none are; otherwise \"not_applicable\".\n\nCite only document IDs that appear in the input. The shape, with placeholder values:\n{\"explanation\":\"<reasoning>\",\"grounds\":[{\"statute\":\"103\",\"references\":[\"<document ID>\"]}],\"evidence_status\":\"supported\"}"
     }
+  },
+  "gpu_base_gepa_test_ood": {
+    "test": {
+      "examples": 1627,
+      "decision": {
+        "examples": 1627,
+        "macro_f1": 0.3104,
+        "exact_match": 0.3116,
+        "false_rejection_rate": 0.5097,
+        "false_allowance_rate": 0.1939,
+        "unreadable_rate": 0.0006,
+        "per_class": {
+          "no_rejection": {
+            "support": 518,
+            "predicted": 468,
+            "precision": 0.5406,
+            "recall": 0.4884,
+            "f1": 0.5132
+          },
+          "102": {
+            "support": 401,
+            "predicted": 373,
+            "precision": 0.3753,
+            "recall": 0.3491,
+            "f1": 0.3618
+          },
+          "103": {
+            "support": 549,
+            "predicted": 396,
+            "precision": 0.3965,
+            "recall": 0.286,
+            "f1": 0.3323
+          },
+          "112": {
+            "support": 213,
+            "predicted": 412,
+            "precision": 0.165,
+            "recall": 0.3192,
+            "f1": 0.2176
+          },
+          "101": {
+            "support": 95,
+            "predicted": 408,
+            "precision": 0.0784,
+            "recall": 0.3368,
+            "f1": 0.1272
+          }
+        },
+        "macro_f1_ci95": [
+          0.2835,
+          0.3368
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.9819,
+        "invalid_passage_rate": 0.0181,
+        "invalid_reference_rate": 0.0113,
+        "citation_precision": 0.9027,
+        "unsupported_assertion_rate": 0.0187,
+        "art_rejection_without_citation_rate": 0.0147,
+        "support_overclaim_rate": 0.0148,
+        "examiner_pin_recall": 0.313,
+        "examiner_pin_precision": 0.3706
+      },
+      "validity": {
+        "valid_rate": 0.9994,
+        "truncated_rate": 0.0,
+        "errors": {
+          "json": 1
+        }
+      },
+      "vs_zero_shot": {
+        "difference": 0.0403,
+        "ci95": [
+          0.0123,
+          0.0653
+        ]
+      },
+      "vs_few_shot": {
+        "difference": 0.0509,
+        "ci95": [
+          0.0173,
+          0.0834
+        ]
+      },
+      "vs_sft": {
+        "difference": -0.1528,
+        "ci95": [
+          -0.2203,
+          -0.084
+        ]
+      }
+    },
+    "ood_test": {
+      "examples": 1194,
+      "decision": {
+        "examples": 1194,
+        "macro_f1": 0.2515,
+        "exact_match": 0.1315,
+        "false_rejection_rate": 0.625,
+        "false_allowance_rate": 0.3565,
+        "unreadable_rate": 0.0025,
+        "per_class": {
+          "no_rejection": {
+            "support": 232,
+            "predicted": 428,
+            "precision": 0.1986,
+            "recall": 0.3664,
+            "f1": 0.2576
+          },
+          "102": {
+            "support": 126,
+            "predicted": 236,
+            "precision": 0.2246,
+            "recall": 0.4206,
+            "f1": 0.2928
+          },
+          "103": {
+            "support": 218,
+            "predicted": 189,
+            "precision": 0.2698,
+            "recall": 0.2339,
+            "f1": 0.2506
+          },
+          "112": {
+            "support": 690,
+            "predicted": 349,
+            "precision": 0.6218,
+            "recall": 0.3145,
+            "f1": 0.4177
+          },
+          "101": {
+            "support": 18,
+            "predicted": 344,
+            "precision": 0.0203,
+            "recall": 0.3889,
+            "f1": 0.0387
+          }
+        },
+        "macro_f1_ci95": [
+          0.2241,
+          0.2769
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.9597,
+        "invalid_passage_rate": 0.0403,
+        "invalid_reference_rate": 0.0487,
+        "citation_precision": 0.8568,
+        "unsupported_assertion_rate": 0.0429,
+        "art_rejection_without_citation_rate": 0.0552,
+        "support_overclaim_rate": 0.0601,
+        "examiner_pin_recall": 0.3102,
+        "examiner_pin_precision": 0.3536
+      },
+      "validity": {
+        "valid_rate": 0.9975,
+        "truncated_rate": 0.0025,
+        "errors": {
+          "json": 3
+        }
+      },
+      "vs_zero_shot": {
+        "difference": 0.0868,
+        "ci95": [
+          0.0621,
+          0.1132
+        ]
+      },
+      "vs_few_shot": {
+        "difference": 0.0938,
+        "ci95": [
+          0.0654,
+          0.1215
+        ]
+      },
+      "vs_sft": {
+        "difference": -0.1059,
+        "ci95": [
+          -0.1524,
+          -0.066
+        ]
+      }
+    }
   }
 }
