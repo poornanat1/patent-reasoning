@@ -1,5 +1,7 @@
 # Prompt optimization: the pipeline, the feedback and the GEPA setup
 
+> **Update.** The session has run. Results are in [gepa.md](gepa.md).
+
 **What this covers.** How experiment C is built: the examination task as three DSPy modules, the per-example score and written feedback GEPA optimizes against, and the single GPU session that runs the optimization. Nothing has been optimized yet. This report fixes the setup, and how the result will be read, before any result exists.
 
 **Result.**
