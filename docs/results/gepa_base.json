@@ -1,0 +1,551 @@
+{
+  "split": "val",
+  "examples": 1597,
+  "reflection_model": "Qwen/Qwen3-8B (thinking off, temperature 0.7)",
+  "variants": {
+    "gpu_base_single_server": {
+      "decision": {
+        "examples": 1597,
+        "macro_f1": 0.2409,
+        "exact_match": 0.3181,
+        "false_rejection_rate": 0.5055,
+        "false_allowance_rate": 0.264,
+        "unreadable_rate": 0.0,
+        "per_class": {
+          "no_rejection": {
+            "support": 362,
+            "predicted": 505,
+            "precision": 0.3545,
+            "recall": 0.4945,
+            "f1": 0.4129
+          },
+          "102": {
+            "support": 564,
+            "predicted": 390,
+            "precision": 0.4718,
+            "recall": 0.3262,
+            "f1": 0.3857
+          },
+          "103": {
+            "support": 476,
+            "predicted": 702,
+            "precision": 0.3405,
+            "recall": 0.5021,
+            "f1": 0.4058
+          },
+          "112": {
+            "support": 309,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 118,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.2172,
+          0.264
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.9841,
+        "invalid_passage_rate": 0.0159,
+        "invalid_reference_rate": 0.0072,
+        "citation_precision": 0.9093,
+        "unsupported_assertion_rate": 0.0158,
+        "art_rejection_without_citation_rate": 0.0082,
+        "support_overclaim_rate": 0.0105,
+        "examiner_pin_recall": 0.3702,
+        "examiner_pin_precision": 0.3183
+      },
+      "vs_zero_shot": {
+        "difference": 0.0038,
+        "ci95": [
+          -0.0028,
+          0.0101
+        ],
+        "b_better_share": 0.866
+      },
+      "calls_per_example": 1,
+      "prompt_tokens": 4983834,
+      "completion_tokens": 442895
+    },
+    "gpu_base_modular": {
+      "decision": {
+        "examples": 1597,
+        "macro_f1": 0.1976,
+        "exact_match": 0.3037,
+        "false_rejection_rate": 0.1519,
+        "false_allowance_rate": 0.5943,
+        "unreadable_rate": 0.0,
+        "per_class": {
+          "no_rejection": {
+            "support": 362,
+            "predicted": 1041,
+            "precision": 0.2949,
+            "recall": 0.8481,
+            "f1": 0.4376
+          },
+          "102": {
+            "support": 564,
+            "predicted": 169,
+            "precision": 0.5148,
+            "recall": 0.1543,
+            "f1": 0.2374
+          },
+          "103": {
+            "support": 476,
+            "predicted": 387,
+            "precision": 0.3488,
+            "recall": 0.2836,
+            "f1": 0.3129
+          },
+          "112": {
+            "support": 309,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 118,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.1762,
+          0.2198
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.9703,
+        "invalid_passage_rate": 0.0297,
+        "invalid_reference_rate": 0.0017,
+        "citation_precision": 0.9214,
+        "unsupported_assertion_rate": 0.0222,
+        "art_rejection_without_citation_rate": 0.0144,
+        "support_overclaim_rate": 0.0102,
+        "examiner_pin_recall": 0.2471,
+        "examiner_pin_precision": 0.3273
+      },
+      "vs_zero_shot": {
+        "difference": -0.0395,
+        "ci95": [
+          -0.0632,
+          -0.0156
+        ],
+        "b_better_share": 0.0
+      },
+      "calls_per_example": 3,
+      "prompt_tokens": 7250896,
+      "completion_tokens": 583534
+    },
+    "gpu_base_gepa": {
+      "decision": {
+        "examples": 1597,
+        "macro_f1": 0.2022,
+        "exact_match": 0.3049,
+        "false_rejection_rate": 0.1796,
+        "false_allowance_rate": 0.5636,
+        "unreadable_rate": 0.0,
+        "per_class": {
+          "no_rejection": {
+            "support": 362,
+            "predicted": 993,
+            "precision": 0.2991,
+            "recall": 0.8204,
+            "f1": 0.4384
+          },
+          "102": {
+            "support": 564,
+            "predicted": 167,
+            "precision": 0.509,
+            "recall": 0.1507,
+            "f1": 0.2326
+          },
+          "103": {
+            "support": 476,
+            "predicted": 436,
+            "precision": 0.3555,
+            "recall": 0.3256,
+            "f1": 0.3399
+          },
+          "112": {
+            "support": 309,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 118,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.1805,
+          0.2234
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.8162,
+        "invalid_passage_rate": 0.1838,
+        "invalid_reference_rate": 0.0032,
+        "citation_precision": 0.7523,
+        "unsupported_assertion_rate": 0.1278,
+        "art_rejection_without_citation_rate": 0.1227,
+        "support_overclaim_rate": 0.094,
+        "examiner_pin_recall": 0.24,
+        "examiner_pin_precision": 0.266
+      },
+      "vs_zero_shot": {
+        "difference": -0.0349,
+        "ci95": [
+          -0.0587,
+          -0.0131
+        ],
+        "b_better_share": 0.001
+      },
+      "calls_per_example": 3,
+      "prompt_tokens": 8066550,
+      "completion_tokens": 936424,
+      "vs_seed_pipeline": {
+        "difference": 0.0046,
+        "ci95": [
+          -0.0106,
+          0.0192
+        ],
+        "b_better_share": 0.712
+      },
+      "vs_sft": {
+        "difference": -0.2534,
+        "ci95": [
+          -0.2985,
+          -0.2061
+        ],
+        "b_better_share": 0.0
+      }
+    },
+    "gpu_base_gepa_single": {
+      "decision": {
+        "examples": 1597,
+        "macro_f1": 0.2409,
+        "exact_match": 0.3181,
+        "false_rejection_rate": 0.5055,
+        "false_allowance_rate": 0.264,
+        "unreadable_rate": 0.0,
+        "per_class": {
+          "no_rejection": {
+            "support": 362,
+            "predicted": 505,
+            "precision": 0.3545,
+            "recall": 0.4945,
+            "f1": 0.4129
+          },
+          "102": {
+            "support": 564,
+            "predicted": 390,
+            "precision": 0.4718,
+            "recall": 0.3262,
+            "f1": 0.3857
+          },
+          "103": {
+            "support": 476,
+            "predicted": 702,
+            "precision": 0.3405,
+            "recall": 0.5021,
+            "f1": 0.4058
+          },
+          "112": {
+            "support": 309,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "101": {
+            "support": 118,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1_ci95": [
+          0.2172,
+          0.264
+        ]
+      },
+      "faithfulness": {
+        "citation_existence": 0.9841,
+        "invalid_passage_rate": 0.0159,
+        "invalid_reference_rate": 0.0072,
+        "citation_precision": 0.9093,
+        "unsupported_assertion_rate": 0.0158,
+        "art_rejection_without_citation_rate": 0.0082,
+        "support_overclaim_rate": 0.0105,
+        "examiner_pin_recall": 0.3702,
+        "examiner_pin_precision": 0.3183
+      },
+      "vs_zero_shot": {
+        "difference": 0.0038,
+        "ci95": [
+          -0.0028,
+          0.0101
+        ],
+        "b_better_share": 0.866
+      },
+      "calls_per_example": 1,
+      "prompt_tokens": 4983834,
+      "completion_tokens": 442895
+    }
+  },
+  "search": {
+    "modular": {
+      "program": "modular",
+      "budget_metric_calls": 3000,
+      "metric_calls": 3127,
+      "full_selection_evals": 17,
+      "hours": 0.73,
+      "seed_score": 0.33180466666666664,
+      "best_score": 0.3857313333333333,
+      "best_candidate": 5,
+      "candidate_scores": [
+        0.33180466666666664,
+        0.32789266666666667,
+        0.33398,
+        0.3282133333333333,
+        0.353582,
+        0.3857313333333333,
+        0.3857313333333333,
+        0.36671933333333334,
+        0.2971853333333333,
+        0.35420466666666667,
+        0.28696066666666664,
+        0.25874733333333333,
+        0.37812133333333336,
+        0.37812133333333336,
+        0.346248,
+        0.35420466666666667,
+        0.38382666666666665
+      ],
+      "candidate_parents": [
+        [
+          null
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          0
+        ],
+        [
+          9
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          13
+        ]
+      ],
+      "candidate_found_at_metric_call": [
+        0,
+        210,
+        366,
+        552,
+        750,
+        953,
+        1108,
+        1312,
+        1468,
+        1630,
+        1875,
+        2043,
+        2211,
+        2366,
+        2654,
+        2809,
+        2977
+      ],
+      "task_model": {
+        "calls": 5114,
+        "cached_calls": 4267,
+        "prompt_tokens": 9543235,
+        "completion_tokens": 891729,
+        "seconds": 29727.284795166517
+      },
+      "reflection": {
+        "calls": 92,
+        "prompt_tokens": 400960,
+        "completion_tokens": 43104
+      }
+    },
+    "single": {
+      "program": "single",
+      "budget_metric_calls": 3000,
+      "metric_calls": 3111,
+      "full_selection_evals": 18,
+      "hours": 0.65,
+      "seed_score": 0.397938,
+      "best_score": 0.397938,
+      "best_candidate": 0,
+      "candidate_scores": [
+        0.397938,
+        0.2,
+        0.35714666666666667,
+        0.35663866666666666,
+        0.2515786666666667,
+        0.29068466666666665,
+        0.32534266666666667,
+        0.382102,
+        0.3211793333333333,
+        0.3071953333333333,
+        0.3770613333333333,
+        0.350746,
+        0.3493613333333333,
+        0.309916,
+        0.33755266666666667,
+        0.26609733333333335,
+        0.37487733333333334,
+        0.35235866666666665
+      ],
+      "candidate_parents": [
+        [
+          null
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          0
+        ],
+        [
+          8
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "candidate_found_at_metric_call": [
+        0,
+        174,
+        342,
+        537,
+        699,
+        903,
+        1071,
+        1227,
+        1395,
+        1563,
+        1731,
+        1893,
+        2073,
+        2229,
+        2469,
+        2631,
+        2805,
+        2961
+      ],
+      "task_model": {
+        "calls": 3086,
+        "cached_calls": 25,
+        "prompt_tokens": 9546625,
+        "completion_tokens": 894927,
+        "seconds": 35791.77125801591
+      },
+      "reflection": {
+        "calls": 68,
+        "prompt_tokens": 456614,
+        "completion_tokens": 35697
+      }
+    }
+  }
+}
