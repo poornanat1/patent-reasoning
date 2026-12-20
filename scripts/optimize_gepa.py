@@ -84,6 +84,9 @@ def main() -> None:
             reflection["prompt_tokens"] += usage.get("prompt_tokens", 0)
             reflection["completion_tokens"] += usage.get("completion_tokens", 0)
             reflection["cost_usd"] += h.get("cost") or 0.0
+        if not reflection["calls"]:
+            raise SystemExit("the reflection model was never called, so nothing was optimized: "
+                             "see the log for why its calls failed")
         result = {
             "program": p["program"],
             "budget_metric_calls": budget,

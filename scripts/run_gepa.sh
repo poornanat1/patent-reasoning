@@ -15,7 +15,7 @@
 #
 # GEPA's reflection model is the same server: Qwen3-8B rewrites its own instructions.
 #
-# Needs: the pinned environment plus `uv pip install "dspy>=3.4"`, and data/processed/splits/
+# Needs: the pinned environment plus `uv pip install "dspy==3.4.1"`, and data/processed/splits/
 # copied over. Every step resumes, so rerun after a stop. Afterwards, copy back
 # data/interim/generations/, data/interim/optim/, configs/prompts/ and mlflow.db.
 #

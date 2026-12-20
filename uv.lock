@@ -2347,7 +2347,7 @@ requires-dist = [
     { name = "accelerate", marker = "extra == 'train'", specifier = ">=1.0" },
     { name = "beautifulsoup4", specifier = ">=4.12" },
     { name = "bitsandbytes", marker = "sys_platform == 'linux' and extra == 'train'", specifier = ">=0.44" },
-    { name = "dspy", marker = "extra == 'optim'", specifier = ">=3.4" },
+    { name = "dspy", marker = "extra == 'optim'", specifier = "==3.4.1" },
     { name = "duckdb", specifier = ">=1.1" },
     { name = "faiss-cpu", marker = "extra == 'retrieval'", specifier = ">=1.8" },
     { name = "gradio", marker = "extra == 'demo'", specifier = ">=5.0" },
