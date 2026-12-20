@@ -87,8 +87,10 @@ scripts/run_dpo_negatives.sh                                                    
 python scripts/train_dpo.py configs/training/dpo.yaml --max-steps 4 --out-dir checkpoints/dpo-smoke
 scripts/run_dpo.sh                                                                   # train samples, pair rebuild, DPO training and its generations
 scripts/run_dpo_ablation.sh                                                          # two DPO runs on subsets of the pair types, validation only
-uv pip install "dspy>=3.4"                                                           # prompt optimization: DSPy with GEPA
+uv pip install "dspy==3.4.1"                                                         # prompt optimization: DSPy with GEPA
 scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations, then C on test and OOD
+scripts/run_gepa_hybrid.sh                                                           # the same search on the DPO adapter, then validation, test and OOD
+python scripts/measure_latency.py configs/generation/gpu_base_gepa.yaml --out docs/results/latency.json  # latency and throughput through the server
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:
@@ -104,6 +106,7 @@ uv run python scripts/tune_thresholds.py apply configs/generation/gpu_dpo.yaml -
 uv run python scripts/score.py configs/generation/gpu_dpo_model_only.yaml --split val --compare configs/generation/gpu_dpo.yaml  # a pair ablation against DPO
 uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo_model_only.yaml --split val --out docs/results/dpo_model_only_thresholds.json
 uv run python scripts/score.py configs/generation/gpu_base_gepa.yaml --split val --compare configs/generation/gpu_base_zero_shot.yaml  # the optimized pipeline
+uv run python scripts/compare_variants.py configs/generation/gpu_base_gepa.yaml configs/generation/gpu_sft.yaml configs/generation/gpu_dpo.yaml --splits val test ood_test --out docs/results/comparison.json
 ```
 
 ## Experiment tracking
