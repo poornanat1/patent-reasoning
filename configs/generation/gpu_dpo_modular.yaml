@@ -1,0 +1,24 @@
+# The three-stage pipeline with its seed instructions on the DPO adapter: where GEPA starts
+# from for the hybrid. The adapter was trained on the one-call format, not on these stages.
+name: gpu-dpo-modular
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_gepa_hybrid.sh starts it with the adapter
+    base_url: http://localhost:8000/v1
+    served_name: dpo  # checkpoints/dpo/final, registered with the server under this name
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/dpo_completions.jsonl  # greedy, so a repeat is read back
+  program: modular
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  instructions: null
+  threads: 64
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_dpo_modular

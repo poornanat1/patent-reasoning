@@ -1,0 +1,45 @@
+# GEPA over the one-call program on the DPO adapter (Experiment F): the search of
+# gepa_base_single.yaml with the task model changed, starting from the system message the
+# adapter was trained with.
+name: gepa-dpo-single
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_gepa_hybrid.sh starts it with the adapter
+    base_url: http://localhost:8000/v1
+    served_name: dpo  # checkpoints/dpo/final, registered with the server under this name
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/dpo_completions.jsonl  # greedy, so a repeat is read back
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  splits_dir: data/processed/splits
+  optimize:
+    # Both sets are drawn from train, with equal numbers per decision class.
+    train_per_class: 40    # 200 examples GEPA draws its reflection minibatches from
+    select_per_class: 30   # 150 examples every accepted candidate is scored on
+    max_metric_calls: 3000  # program runs on one example; the bound on the whole search
+    reflection_minibatch_size: 3
+    num_threads: 32
+    # The model that reads the feedback and writes new instructions: frozen Qwen3-8B without
+    # the adapter, from the same server, as in the search on the base model. It
+    # is sampled, with thinking off: DSPy asks for JSON under a grammar, which leaves no room
+    # for a thinking block. It never sees validation or test data.
+    reflection:
+      model: openai/Qwen/Qwen3-8B
+      api_base: http://localhost:8000/v1
+      api_key: local
+      temperature: 0.7
+      top_p: 0.8
+      max_tokens: 4096
+      cache: false
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+    # Cut each passage to this many characters in what the reflection model reads, so three
+    # examples fit its 32k context. The task model always sees the full passages.
+    reflection_passage_chars: 240
+    out_dir: data/interim/optim/gepa_dpo_single
+    instructions_out: configs/prompts/gepa_dpo_single.json
