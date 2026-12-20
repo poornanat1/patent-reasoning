@@ -1,0 +1,923 @@
+{
+  "val": {
+    "examples": 1597,
+    "variants": {
+      "gpu-base-zero-shot": {
+        "macro_f1": 0.2371,
+        "macro_f1_ci95": [
+          0.2123,
+          0.2604
+        ],
+        "exact_match": 0.3131,
+        "false_rejection_rate": 0.5083,
+        "false_allowance_rate": 0.2599,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.4135,
+          "102": 0.3755,
+          "103": 0.3966,
+          "112": 0.0,
+          "101": 0.0
+        },
+        "predicted": {
+          "no_rejection": 499,
+          "102": 384,
+          "103": 714,
+          "112": 1,
+          "101": 1
+        },
+        "citation_precision": 0.914,
+        "examiner_pin_recall": 0.3741,
+        "support_overclaim_rate": 0.0095,
+        "prompt_tokens_per_claim": 3121,
+        "completion_tokens_per_claim": 278
+      },
+      "gpu-base-few-shot": {
+        "macro_f1": 0.2501,
+        "macro_f1_ci95": [
+          0.2235,
+          0.275
+        ],
+        "exact_match": 0.3557,
+        "false_rejection_rate": 0.3674,
+        "false_allowance_rate": 0.3166,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.4664,
+          "102": 0.5137,
+          "103": 0.2408,
+          "112": 0.0129,
+          "101": 0.0165
+        },
+        "predicted": {
+          "no_rejection": 620,
+          "102": 717,
+          "103": 255,
+          "112": 2,
+          "101": 3
+        },
+        "citation_precision": 0.9168,
+        "examiner_pin_recall": 0.3208,
+        "support_overclaim_rate": 0.0104,
+        "prompt_tokens_per_claim": 8927,
+        "completion_tokens_per_claim": 228
+      },
+      "gpu-base-gepa": {
+        "macro_f1": 0.3065,
+        "macro_f1_ci95": [
+          0.2782,
+          0.3365
+        ],
+        "exact_match": 0.2536,
+        "false_rejection_rate": 0.5801,
+        "false_allowance_rate": 0.2186,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.3878,
+          "102": 0.3652,
+          "103": 0.3508,
+          "112": 0.2768,
+          "101": 0.1521
+        },
+        "predicted": {
+          "no_rejection": 422,
+          "102": 345,
+          "103": 419,
+          "112": 428,
+          "101": 421
+        },
+        "citation_precision": 0.9199,
+        "examiner_pin_recall": 0.2722,
+        "support_overclaim_rate": 0.0089,
+        "prompt_tokens_per_claim": 5234,
+        "completion_tokens_per_claim": 551
+      },
+      "gpu-sft": {
+        "macro_f1": 0.4556,
+        "macro_f1_ci95": [
+          0.4097,
+          0.4975
+        ],
+        "exact_match": 0.5128,
+        "false_rejection_rate": 0.3508,
+        "false_allowance_rate": 0.0996,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.6528,
+          "102": 0.5794,
+          "103": 0.5661,
+          "112": 0.4477,
+          "101": 0.032
+        },
+        "predicted": {
+          "no_rejection": 358,
+          "102": 589,
+          "103": 552,
+          "112": 102,
+          "101": 7
+        },
+        "citation_precision": 0.8904,
+        "examiner_pin_recall": 0.451,
+        "support_overclaim_rate": 0.0044,
+        "prompt_tokens_per_claim": 3121,
+        "completion_tokens_per_claim": 238
+      },
+      "gpu-dpo": {
+        "macro_f1": 0.4373,
+        "macro_f1_ci95": [
+          0.3917,
+          0.4806
+        ],
+        "exact_match": 0.4584,
+        "false_rejection_rate": 0.6133,
+        "false_allowance_rate": 0.0259,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.5243,
+          "102": 0.5183,
+          "103": 0.5913,
+          "112": 0.4665,
+          "101": 0.0859
+        },
+        "predicted": {
+          "no_rejection": 172,
+          "102": 420,
+          "103": 850,
+          "112": 184,
+          "101": 45
+        },
+        "citation_precision": 0.8705,
+        "examiner_pin_recall": 0.4682,
+        "support_overclaim_rate": 0.0079,
+        "prompt_tokens_per_claim": 3121,
+        "completion_tokens_per_claim": 382
+      }
+    },
+    "pairs": {
+      "gpu-base-few-shot vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.013,
+          "ci95": [
+            -0.0103,
+            0.0351
+          ],
+          "b_better_share": 0.872
+        },
+        "both_right": 0.2142,
+        "only_gpu-base-zero-shot": 0.0989,
+        "only_gpu-base-few-shot": 0.1415,
+        "either_right": 0.4546,
+        "same_decision": 0.5842
+      },
+      "gpu-base-gepa vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.0694,
+          "ci95": [
+            0.0413,
+            0.0984
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1709,
+        "only_gpu-base-zero-shot": 0.1421,
+        "only_gpu-base-gepa": 0.0827,
+        "either_right": 0.3957,
+        "same_decision": 0.4922
+      },
+      "gpu-sft vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.2185,
+          "ci95": [
+            0.1729,
+            0.2605
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2273,
+        "only_gpu-base-zero-shot": 0.0858,
+        "only_gpu-sft": 0.2855,
+        "either_right": 0.5986,
+        "same_decision": 0.4364
+      },
+      "gpu-dpo vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.2002,
+          "ci95": [
+            0.1523,
+            0.2498
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1853,
+        "only_gpu-base-zero-shot": 0.1277,
+        "only_gpu-dpo": 0.273,
+        "either_right": 0.5861,
+        "same_decision": 0.3895
+      },
+      "gpu-base-gepa vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.0564,
+          "ci95": [
+            0.0249,
+            0.0888
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1634,
+        "only_gpu-base-few-shot": 0.1922,
+        "only_gpu-base-gepa": 0.0902,
+        "either_right": 0.4458,
+        "same_decision": 0.4189
+      },
+      "gpu-sft vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.2055,
+          "ci95": [
+            0.1595,
+            0.2479
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2542,
+        "only_gpu-base-few-shot": 0.1014,
+        "only_gpu-sft": 0.2586,
+        "either_right": 0.6143,
+        "same_decision": 0.4721
+      },
+      "gpu-dpo vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.1872,
+          "ci95": [
+            0.1434,
+            0.2325
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1885,
+        "only_gpu-base-few-shot": 0.1672,
+        "only_gpu-dpo": 0.2699,
+        "either_right": 0.6255,
+        "same_decision": 0.3331
+      },
+      "gpu-sft vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1491,
+          "ci95": [
+            0.1002,
+            0.1978
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1853,
+        "only_gpu-base-gepa": 0.0683,
+        "only_gpu-sft": 0.3275,
+        "either_right": 0.5811,
+        "same_decision": 0.3344
+      },
+      "gpu-dpo vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1308,
+          "ci95": [
+            0.0837,
+            0.1789
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1565,
+        "only_gpu-base-gepa": 0.0971,
+        "only_gpu-dpo": 0.3018,
+        "either_right": 0.5554,
+        "same_decision": 0.2862
+      },
+      "gpu-dpo vs gpu-sft": {
+        "macro_f1": {
+          "difference": -0.0183,
+          "ci95": [
+            -0.0493,
+            0.0158
+          ],
+          "b_better_share": 0.157
+        },
+        "both_right": 0.3594,
+        "only_gpu-sft": 0.1534,
+        "only_gpu-dpo": 0.0989,
+        "either_right": 0.6118,
+        "same_decision": 0.608
+      }
+    }
+  },
+  "test": {
+    "examples": 1627,
+    "variants": {
+      "gpu-base-zero-shot": {
+        "macro_f1": 0.2701,
+        "macro_f1_ci95": [
+          0.2467,
+          0.292
+        ],
+        "exact_match": 0.3927,
+        "false_rejection_rate": 0.444,
+        "false_allowance_rate": 0.2218,
+        "unreadable_rate": 0.0006,
+        "f1": {
+          "no_rejection": 0.5461,
+          "102": 0.3713,
+          "103": 0.4331,
+          "112": 0.0,
+          "101": 0.0
+        },
+        "predicted": {
+          "no_rejection": 533,
+          "102": 407,
+          "103": 684,
+          "112": 2,
+          "101": 2
+        },
+        "citation_precision": 0.8932,
+        "examiner_pin_recall": 0.4061,
+        "support_overclaim_rate": 0.0191,
+        "prompt_tokens_per_claim": 3183,
+        "completion_tokens_per_claim": 276
+      },
+      "gpu-base-few-shot": {
+        "macro_f1": 0.2595,
+        "macro_f1_ci95": [
+          0.2354,
+          0.2825
+        ],
+        "exact_match": 0.3921,
+        "false_rejection_rate": 0.3707,
+        "false_allowance_rate": 0.294,
+        "unreadable_rate": 0.0006,
+        "f1": {
+          "no_rejection": 0.556,
+          "102": 0.4479,
+          "103": 0.2732,
+          "112": 0.0,
+          "101": 0.0206
+        },
+        "predicted": {
+          "no_rejection": 651,
+          "102": 702,
+          "103": 271,
+          "112": 0,
+          "101": 2
+        },
+        "citation_precision": 0.9085,
+        "examiner_pin_recall": 0.346,
+        "support_overclaim_rate": 0.0095,
+        "prompt_tokens_per_claim": 8989,
+        "completion_tokens_per_claim": 221
+      },
+      "gpu-base-gepa": {
+        "macro_f1": 0.3104,
+        "macro_f1_ci95": [
+          0.2835,
+          0.3368
+        ],
+        "exact_match": 0.3116,
+        "false_rejection_rate": 0.5097,
+        "false_allowance_rate": 0.1939,
+        "unreadable_rate": 0.0006,
+        "f1": {
+          "no_rejection": 0.5132,
+          "102": 0.3618,
+          "103": 0.3323,
+          "112": 0.2176,
+          "101": 0.1272
+        },
+        "predicted": {
+          "no_rejection": 468,
+          "102": 373,
+          "103": 396,
+          "112": 412,
+          "101": 408
+        },
+        "citation_precision": 0.9027,
+        "examiner_pin_recall": 0.313,
+        "support_overclaim_rate": 0.0148,
+        "prompt_tokens_per_claim": 5279,
+        "completion_tokens_per_claim": 549
+      },
+      "gpu-sft": {
+        "macro_f1": 0.4632,
+        "macro_f1_ci95": [
+          0.398,
+          0.527
+        ],
+        "exact_match": 0.5587,
+        "false_rejection_rate": 0.3552,
+        "false_allowance_rate": 0.1028,
+        "unreadable_rate": 0.0006,
+        "f1": {
+          "no_rejection": 0.6902,
+          "102": 0.5118,
+          "103": 0.6318,
+          "112": 0.3537,
+          "101": 0.1284
+        },
+        "predicted": {
+          "no_rejection": 447,
+          "102": 486,
+          "103": 616,
+          "112": 81,
+          "101": 14
+        },
+        "citation_precision": 0.8886,
+        "examiner_pin_recall": 0.4053,
+        "support_overclaim_rate": 0.0018,
+        "prompt_tokens_per_claim": 3183,
+        "completion_tokens_per_claim": 229
+      },
+      "gpu-dpo": {
+        "macro_f1": 0.4168,
+        "macro_f1_ci95": [
+          0.3656,
+          0.4659
+        ],
+        "exact_match": 0.4585,
+        "false_rejection_rate": 0.6892,
+        "false_allowance_rate": 0.037,
+        "unreadable_rate": 0.0006,
+        "f1": {
+          "no_rejection": 0.4451,
+          "102": 0.4726,
+          "103": 0.6667,
+          "112": 0.3104,
+          "101": 0.1891
+        },
+        "predicted": {
+          "no_rejection": 201,
+          "102": 348,
+          "103": 870,
+          "112": 238,
+          "101": 106
+        },
+        "citation_precision": 0.8589,
+        "examiner_pin_recall": 0.4308,
+        "support_overclaim_rate": 0.0067,
+        "prompt_tokens_per_claim": 3183,
+        "completion_tokens_per_claim": 385
+      }
+    },
+    "pairs": {
+      "gpu-base-few-shot vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": -0.0106,
+          "ci95": [
+            -0.0338,
+            0.014
+          ],
+          "b_better_share": 0.198
+        },
+        "both_right": 0.2674,
+        "only_gpu-base-zero-shot": 0.1254,
+        "only_gpu-base-few-shot": 0.1248,
+        "either_right": 0.5175,
+        "same_decision": 0.603
+      },
+      "gpu-base-gepa vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.0403,
+          "ci95": [
+            0.0123,
+            0.0653
+          ],
+          "b_better_share": 0.997
+        },
+        "both_right": 0.2336,
+        "only_gpu-base-zero-shot": 0.1592,
+        "only_gpu-base-gepa": 0.0781,
+        "either_right": 0.4708,
+        "same_decision": 0.5194
+      },
+      "gpu-sft vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.1931,
+          "ci95": [
+            0.1257,
+            0.2595
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2778,
+        "only_gpu-base-zero-shot": 0.1149,
+        "only_gpu-sft": 0.2809,
+        "either_right": 0.6736,
+        "same_decision": 0.4585
+      },
+      "gpu-dpo vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.1467,
+          "ci95": [
+            0.0889,
+            0.201
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2047,
+        "only_gpu-base-zero-shot": 0.1881,
+        "only_gpu-dpo": 0.2538,
+        "either_right": 0.6466,
+        "same_decision": 0.3571
+      },
+      "gpu-base-gepa vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.0509,
+          "ci95": [
+            0.0173,
+            0.0834
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2059,
+        "only_gpu-base-few-shot": 0.1862,
+        "only_gpu-base-gepa": 0.1057,
+        "either_right": 0.4978,
+        "same_decision": 0.4345
+      },
+      "gpu-sft vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.2037,
+          "ci95": [
+            0.1388,
+            0.2651
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.2735,
+        "only_gpu-base-few-shot": 0.1186,
+        "only_gpu-sft": 0.2852,
+        "either_right": 0.6773,
+        "same_decision": 0.445
+      },
+      "gpu-dpo vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.1573,
+          "ci95": [
+            0.1035,
+            0.2105
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1758,
+        "only_gpu-base-few-shot": 0.2163,
+        "only_gpu-dpo": 0.2827,
+        "either_right": 0.6749,
+        "same_decision": 0.2926
+      },
+      "gpu-sft vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1528,
+          "ci95": [
+            0.084,
+            0.2203
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.217,
+        "only_gpu-base-gepa": 0.0947,
+        "only_gpu-sft": 0.3417,
+        "either_right": 0.6533,
+        "same_decision": 0.3417
+      },
+      "gpu-dpo vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1064,
+          "ci95": [
+            0.0574,
+            0.1586
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1537,
+        "only_gpu-base-gepa": 0.158,
+        "only_gpu-dpo": 0.3049,
+        "either_right": 0.6165,
+        "same_decision": 0.2495
+      },
+      "gpu-dpo vs gpu-sft": {
+        "macro_f1": {
+          "difference": -0.0464,
+          "ci95": [
+            -0.1011,
+            0.0047
+          ],
+          "b_better_share": 0.04
+        },
+        "both_right": 0.3577,
+        "only_gpu-sft": 0.201,
+        "only_gpu-dpo": 0.1008,
+        "either_right": 0.6595,
+        "same_decision": 0.5685
+      }
+    }
+  },
+  "ood_test": {
+    "examples": 1194,
+    "variants": {
+      "gpu-base-zero-shot": {
+        "macro_f1": 0.1647,
+        "macro_f1_ci95": [
+          0.1348,
+          0.1894
+        ],
+        "exact_match": 0.1642,
+        "false_rejection_rate": 0.5388,
+        "false_allowance_rate": 0.4875,
+        "unreadable_rate": 0.0025,
+        "f1": {
+          "no_rejection": 0.2605,
+          "102": 0.2993,
+          "103": 0.2635,
+          "112": 0.0,
+          "101": 0.0
+        },
+        "predicted": {
+          "no_rejection": 574,
+          "102": 295,
+          "103": 321,
+          "112": 1,
+          "101": 1
+        },
+        "citation_precision": 0.8466,
+        "examiner_pin_recall": 0.393,
+        "support_overclaim_rate": 0.0738,
+        "prompt_tokens_per_claim": 2916,
+        "completion_tokens_per_claim": 270
+      },
+      "gpu-base-few-shot": {
+        "macro_f1": 0.1577,
+        "macro_f1_ci95": [
+          0.1297,
+          0.1828
+        ],
+        "exact_match": 0.1826,
+        "false_rejection_rate": 0.4353,
+        "false_allowance_rate": 0.5322,
+        "unreadable_rate": 0.0008,
+        "f1": {
+          "no_rejection": 0.2975,
+          "102": 0.3346,
+          "103": 0.1141,
+          "112": 0.0424,
+          "101": 0.0
+        },
+        "predicted": {
+          "no_rejection": 642,
+          "102": 412,
+          "103": 115,
+          "112": 17,
+          "101": 7
+        },
+        "citation_precision": 0.8945,
+        "examiner_pin_recall": 0.3422,
+        "support_overclaim_rate": 0.0162,
+        "prompt_tokens_per_claim": 8722,
+        "completion_tokens_per_claim": 211
+      },
+      "gpu-base-gepa": {
+        "macro_f1": 0.2515,
+        "macro_f1_ci95": [
+          0.2241,
+          0.2769
+        ],
+        "exact_match": 0.1315,
+        "false_rejection_rate": 0.625,
+        "false_allowance_rate": 0.3565,
+        "unreadable_rate": 0.0025,
+        "f1": {
+          "no_rejection": 0.2576,
+          "102": 0.2928,
+          "103": 0.2506,
+          "112": 0.4177,
+          "101": 0.0387
+        },
+        "predicted": {
+          "no_rejection": 428,
+          "102": 236,
+          "103": 189,
+          "112": 349,
+          "101": 344
+        },
+        "citation_precision": 0.8568,
+        "examiner_pin_recall": 0.3102,
+        "support_overclaim_rate": 0.0601,
+        "prompt_tokens_per_claim": 5268,
+        "completion_tokens_per_claim": 569
+      },
+      "gpu-sft": {
+        "macro_f1": 0.3574,
+        "macro_f1_ci95": [
+          0.3128,
+          0.4035
+        ],
+        "exact_match": 0.4405,
+        "false_rejection_rate": 0.3966,
+        "false_allowance_rate": 0.2942,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.4275,
+          "102": 0.4165,
+          "103": 0.3739,
+          "112": 0.5692,
+          "101": 0.0
+        },
+        "predicted": {
+          "no_rejection": 423,
+          "102": 335,
+          "103": 119,
+          "112": 322,
+          "101": 6
+        },
+        "citation_precision": 0.9328,
+        "examiner_pin_recall": 0.4278,
+        "support_overclaim_rate": 0.0066,
+        "prompt_tokens_per_claim": 2916,
+        "completion_tokens_per_claim": 204
+      },
+      "gpu-dpo": {
+        "macro_f1": 0.3997,
+        "macro_f1_ci95": [
+          0.3518,
+          0.4485
+        ],
+        "exact_match": 0.5067,
+        "false_rejection_rate": 0.8147,
+        "false_allowance_rate": 0.0541,
+        "unreadable_rate": 0.0,
+        "f1": {
+          "no_rejection": 0.263,
+          "102": 0.3618,
+          "103": 0.5503,
+          "112": 0.7165,
+          "101": 0.1071
+        },
+        "predicted": {
+          "no_rejection": 95,
+          "102": 178,
+          "103": 378,
+          "112": 594,
+          "101": 38
+        },
+        "citation_precision": 0.8913,
+        "examiner_pin_recall": 0.4679,
+        "support_overclaim_rate": 0.0094,
+        "prompt_tokens_per_claim": 2916,
+        "completion_tokens_per_claim": 358
+      }
+    },
+    "pairs": {
+      "gpu-base-few-shot vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": -0.007,
+          "ci95": [
+            -0.0292,
+            0.0177
+          ],
+          "b_better_share": 0.285
+        },
+        "both_right": 0.108,
+        "only_gpu-base-zero-shot": 0.0561,
+        "only_gpu-base-few-shot": 0.0745,
+        "either_right": 0.2387,
+        "same_decision": 0.6399
+      },
+      "gpu-base-gepa vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.0868,
+          "ci95": [
+            0.0621,
+            0.1132
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0888,
+        "only_gpu-base-zero-shot": 0.0754,
+        "only_gpu-base-gepa": 0.0427,
+        "either_right": 0.2069,
+        "same_decision": 0.5201
+      },
+      "gpu-sft vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.1927,
+          "ci95": [
+            0.1529,
+            0.2378
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1022,
+        "only_gpu-base-zero-shot": 0.062,
+        "only_gpu-sft": 0.3384,
+        "either_right": 0.5025,
+        "same_decision": 0.3526
+      },
+      "gpu-dpo vs gpu-base-zero-shot": {
+        "macro_f1": {
+          "difference": 0.235,
+          "ci95": [
+            0.1806,
+            0.2877
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0595,
+        "only_gpu-base-zero-shot": 0.1047,
+        "only_gpu-dpo": 0.4472,
+        "either_right": 0.6114,
+        "same_decision": 0.17
+      },
+      "gpu-base-gepa vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.0938,
+          "ci95": [
+            0.0654,
+            0.1215
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0821,
+        "only_gpu-base-few-shot": 0.1005,
+        "only_gpu-base-gepa": 0.0494,
+        "either_right": 0.232,
+        "same_decision": 0.4573
+      },
+      "gpu-sft vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.1997,
+          "ci95": [
+            0.162,
+            0.2403
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.1357,
+        "only_gpu-base-few-shot": 0.0469,
+        "only_gpu-sft": 0.3049,
+        "either_right": 0.4874,
+        "same_decision": 0.4606
+      },
+      "gpu-dpo vs gpu-base-few-shot": {
+        "macro_f1": {
+          "difference": 0.242,
+          "ci95": [
+            0.19,
+            0.2963
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0637,
+        "only_gpu-base-few-shot": 0.1189,
+        "only_gpu-dpo": 0.443,
+        "either_right": 0.6256,
+        "same_decision": 0.175
+      },
+      "gpu-sft vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1059,
+          "ci95": [
+            0.066,
+            0.1524
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0829,
+        "only_gpu-base-gepa": 0.0486,
+        "only_gpu-sft": 0.3576,
+        "either_right": 0.4891,
+        "same_decision": 0.268
+      },
+      "gpu-dpo vs gpu-base-gepa": {
+        "macro_f1": {
+          "difference": 0.1482,
+          "ci95": [
+            0.098,
+            0.2025
+          ],
+          "b_better_share": 1.0
+        },
+        "both_right": 0.0503,
+        "only_gpu-base-gepa": 0.0812,
+        "only_gpu-dpo": 0.4564,
+        "either_right": 0.5879,
+        "same_decision": 0.1524
+      },
+      "gpu-dpo vs gpu-sft": {
+        "macro_f1": {
+          "difference": 0.0423,
+          "ci95": [
+            -0.0121,
+            0.0986
+          ],
+          "b_better_share": 0.936
+        },
+        "both_right": 0.3166,
+        "only_gpu-sft": 0.124,
+        "only_gpu-dpo": 0.1901,
+        "either_right": 0.6307,
+        "same_decision": 0.5042
+      }
+    }
+  }
+}
