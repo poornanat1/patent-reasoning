@@ -31,11 +31,15 @@ Fine-tuning nearly doubles the score of the frozen model, on held-out test and o
 
 DPO on 4,052 preference pairs did not improve on SFT. It made the model reject far more often (false rejections on test rose from 36% to 69%), and its citations got slightly worse. On the OOD set, where most claims carry a 112 rejection, that tilt lifts the greedy score, but SFT with thresholds is still ahead.
 
-Prompt optimization helps the frozen model, and much less than fine-tuning. A three-stage DSPy pipeline, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model, beats zero-shot and few-shot on validation, test and OOD by learning to predict 112 and 101, at the cost of more false rejections. GEPA found no better one-call prompt than the hand-written one.
+The ranking holds on both held-out sets: fine-tuned adapters, then the optimized pipeline, then the fixed prompts. Every difference between those levels survives a correction for multiple comparisons, and nothing separates the variants within a level. 21% of test claims are wrong in every variant.
+
+Prompt optimization helps the frozen model, and much less than fine-tuning. A three-stage DSPy pipeline, with GEPA rewriting its instructions and Qwen3-8B as its own reflection model, beats zero-shot and few-shot on validation, test and OOD by learning to predict 112 and 101, at the cost of more false rejections. GEPA found no better one-call prompt than the hand-written one. The gain is not reliable: a second search with another seed kept the seed instructions.
 
 Prompt optimization adds nothing on top of fine-tuning. On the DPO adapter GEPA found no prompt better than the one the adapter was trained with, so the hybrid is the DPO adapter unchanged. The three-stage pipeline lowers the adapter's score from 0.437 to 0.278.
 
 A GEPA search is about 30 times cheaper than fine-tuning (half an A100-hour against 14.4 for SFT) and buys about a third of the gain. The optimized pipeline needs three calls and 1.7 times the prompt tokens per claim, and takes 6.0 seconds a claim against 2.8 for the base prompt.
+
+The models decide from the passages. With the passage text swapped for another application's, SFT falls from 0.457 to 0.203 on validation, and with no passages to 0.161. Picking passages by BM25 alone, without the examiner's pin cites, costs under 0.02.
 
 The validation score with thresholds is cross-validated. On test and OOD, the thresholds were fitted on validation and applied unchanged.
 

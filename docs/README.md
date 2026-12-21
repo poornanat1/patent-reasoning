@@ -34,6 +34,9 @@ Each report opens with what it covers and its result. They are listed in the ord
 19. [comparison.md](reports/comparison.md): the optimized pipeline against SFT and DPO on validation, test and OOD: fine-tuning wins on every split
 20. [hybrid.md](reports/hybrid.md): GEPA on the DPO adapter: no prompt beats the trained one, and the pipeline hurts the adapter
 21. [efficiency.md](reports/efficiency.md): what each variant costs to build and to run: GPU hours, calls, tokens and latency
+22. [benchmark.md](reports/benchmark.md): the final benchmark: all six variants on test and OOD, with decisions, citations and cost
+23. [statistics.md](reports/statistics.md): intervals, corrected p-values and paired errors for every pair of variants
+24. [ablations.md](reports/ablations.md): evidence ablations (the models read the passages) and optimization ablations (the GEPA gain did not repeat)
 
 The first three reports were written on early samples, and sft.md on an earlier token limit. The banners at the top of each one point to the current numbers.
 

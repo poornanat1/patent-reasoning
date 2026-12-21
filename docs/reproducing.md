@@ -91,6 +91,8 @@ uv pip install "dspy==3.4.1"                                                    
 scripts/run_gepa.sh                                                                  # vLLM server, seed programs, GEPA on train examples, validation generations, then C on test and OOD
 scripts/run_gepa_hybrid.sh                                                           # the same search on the DPO adapter, then validation, test and OOD
 python scripts/measure_latency.py configs/generation/gpu_base_gepa.yaml --out docs/results/latency.json  # latency and throughput through the server
+uv run python scripts/build_evidence_ablation.py                                     # anywhere with the evidence build: the ablated validation sets, to copy over
+scripts/run_ablations.sh                                                             # evidence ablations, SFT and few-shot latency, a second GEPA seed; validation only
 ```
 
 Scoring and thresholds run anywhere once the generations are copied back:
@@ -107,6 +109,10 @@ uv run python scripts/score.py configs/generation/gpu_dpo_model_only.yaml --spli
 uv run python scripts/tune_thresholds.py fit configs/generation/gpu_dpo_model_only.yaml --split val --out docs/results/dpo_model_only_thresholds.json
 uv run python scripts/score.py configs/generation/gpu_base_gepa.yaml --split val --compare configs/generation/gpu_base_zero_shot.yaml  # the optimized pipeline
 uv run python scripts/compare_variants.py configs/generation/gpu_base_gepa.yaml configs/generation/gpu_sft.yaml configs/generation/gpu_dpo.yaml --splits val test ood_test --out docs/results/comparison.json
+G=configs/generation
+uv run python scripts/benchmark.py A=$G/gpu_base_zero_shot.yaml B=$G/gpu_base_few_shot.yaml C=$G/gpu_base_gepa.yaml D=$G/gpu_sft.yaml E=$G/gpu_dpo.yaml F=$G/gpu_dpo_gepa_single.yaml --out docs/results/benchmark.json  # the final benchmark and its statistics
+c=$G/gpu_sft_single_server.yaml  # an evidence ablation; the same for gpu_base_single_server and gpu_dpo_single_server
+uv run python scripts/benchmark.py full=$c retrieved=$c@retrieved half=$c@half no_passages=$c@no_passages swapped_text=$c@swapped_text --splits val --out docs/results/ablations.json --key evidence_sft
 ```
 
 ## Experiment tracking
