@@ -355,6 +355,7 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
 .gt-head > span:first-child, .gt-row > span:first-child { border-left: 0; }
 .gt-head { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .gt-head em, .gt-row em { display: block; font-style: normal; color: var(--soft); font-size: 11px; letter-spacing: 0.02em; text-transform: none; }
+.gt-mini { display: none; }
 .gt-row > span { font-size: 22px; font-weight: 300; letter-spacing: -0.02em; }
 .gt-row > span:first-child { font-size: 15px; font-weight: 400; letter-spacing: 0; }
 .gt-row > span:first-child b { font-weight: 400; margin-right: 6px; }
@@ -418,7 +419,8 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
   .steps4, .findings, .findings.three { grid-template-columns: 1fr; }
   .steps4 > div, .findings > div { border-left: 0 !important; }
   .steps4 > div + div { border-top: 1px solid var(--rule); }
-  .defs > div { grid-template-columns: 96px 1fr; gap: 4px 12px; }
+  .defs > div { grid-template-columns: 120px 1fr; gap: 4px 12px; }
+  .defs b { font-size: 26px; white-space: nowrap; }
   .defs > div > span:last-child { grid-column: 1 / -1; }
   .filters.two { grid-template-columns: 1fr; }
   body { font-size: 14px; }
@@ -456,6 +458,10 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
   .gt-row > span { font-size: 16px; }
   .gt-row > span:first-child { font-size: 12px; }
   .gt-head em, .gt-row em { display: none; }
+  .gt-full { display: none; }
+  .gt-mini { display: inline; }
+  .gt-head { font-size: 10px; letter-spacing: 0.02em; }
+  .gt-head > span { padding: 8px 6px 10px; overflow-wrap: anywhere; }
   }
 
 @media (prefers-reduced-motion: reduce) {

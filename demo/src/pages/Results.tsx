@@ -95,7 +95,7 @@ export default function Results() {
           <div className="gt-head">
             <span />
             {CLASSES.map((c) => (
-              <span key={c}>{STATUTES[c].short} · {STATUTES[c].word}<em>{bench.variants.A.support[c]} claims</em></span>
+              <span key={c}><span className="gt-full">{STATUTES[c].short} · {STATUTES[c].word}</span><span className="gt-mini">{STATUTES[c].short.startsWith("§") ? STATUTES[c].short : "Allow"}</span><em>{bench.variants.A.support[c]} claims</em></span>
             ))}
           </div>
           {VARIANTS.map((v) => {
