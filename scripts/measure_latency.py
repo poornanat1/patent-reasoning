@@ -1,7 +1,8 @@
 """Measure what a variant costs to run through the vLLM server: latency and throughput.
 
-For each generation config (one that scripts/run_program.py runs), on the first claims of
-validation and with the completion cache off:
+For each generation config (one that scripts/run_program.py runs, or a one-call config with
+``shots``, the few-shot demonstrations), on the first claims of validation and with the
+completion cache off:
 
 - **latency**: the claims one at a time, so each time is what a single user waits;
 - **throughput**: the claims ``--threads`` at a time, as a batch job would send them.
@@ -59,6 +60,12 @@ def main() -> None:
                     for line in open(Path(p["splits_dir"]) / "val.jsonl")]  # fmt: skip
         text = Path(p["instructions"]).read_text() if p["instructions"] else None
         program = modules.build(p["program"], p.get("max_tokens"), text and json.loads(text))
+        if ids := p.get("shots"):  # the few-shot variant: demonstrations from train
+            train = (Example.model_validate_json(line)
+                     for line in open(Path(p["splits_dir"]) / "train.jsonl"))  # fmt: skip
+            by_id = {e.example_id: e for e in train if e.example_id in ids}
+            program = modules.SingleCall(
+                p.get("max_tokens"), [(by_id[i].input, by_id[i].target) for i in ids])
         # No cache file, so every request reaches the server.
         client.configure(client.from_config(p["model"] | {"cache_path": None}, seed=cfg.seed))
 

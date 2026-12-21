@@ -118,5 +118,53 @@
       "prompt_tokens_per_claim": 3097,
       "completion_tokens_per_claim": 326
     }
+  },
+  "gpu-sft-single-server": {
+    "served_name": "sft",
+    "program": "single",
+    "one_at_a_time": {
+      "claims": 50,
+      "wall_seconds": 121.2,
+      "claims_per_minute": 24.8,
+      "seconds_p50": 2.19,
+      "seconds_p95": 5.51,
+      "calls_per_claim": 1.0,
+      "prompt_tokens_per_claim": 2998,
+      "completion_tokens_per_claim": 161
+    },
+    "64_at_a_time": {
+      "claims": 320,
+      "wall_seconds": 132.3,
+      "claims_per_minute": 145.1,
+      "seconds_p50": 19.23,
+      "seconds_p95": 46.75,
+      "calls_per_claim": 1.0,
+      "prompt_tokens_per_claim": 3097,
+      "completion_tokens_per_claim": 207
+    }
+  },
+  "gpu-base-few-shot-server": {
+    "served_name": "Qwen/Qwen3-8B",
+    "program": "single",
+    "one_at_a_time": {
+      "claims": 50,
+      "wall_seconds": 140.7,
+      "claims_per_minute": 21.3,
+      "seconds_p50": 2.48,
+      "seconds_p95": 4.22,
+      "calls_per_claim": 1.0,
+      "prompt_tokens_per_claim": 8804,
+      "completion_tokens_per_claim": 213
+    },
+    "64_at_a_time": {
+      "claims": 320,
+      "wall_seconds": 178.0,
+      "claims_per_minute": 107.8,
+      "seconds_p50": 28.72,
+      "seconds_p95": 63.95,
+      "calls_per_claim": 1.0,
+      "prompt_tokens_per_claim": 8903,
+      "completion_tokens_per_claim": 230
+    }
   }
 }

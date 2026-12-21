@@ -1,0 +1,25 @@
+# The SFT adapter with its trained prompt (Experiment D) as a one-call program through the vLLM
+# server: the reference for the evidence ablations and for latency. Its scores should match
+# gpu_sft, which runs the same prompt in process.
+name: gpu-sft-single-server
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server  # scripts/run_ablations.sh starts it with both adapters
+    base_url: http://localhost:8000/v1
+    served_name: sft  # checkpoints/sft/final, registered with the server under this name
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: data/interim/optim/sft_completions.jsonl  # greedy, so a repeat is read back
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  instructions: null
+  threads: 64
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_sft_single_server

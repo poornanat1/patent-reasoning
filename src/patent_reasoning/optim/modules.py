@@ -36,7 +36,13 @@ import json
 import dspy
 
 from patent_reasoning.model.output import FIELD_ORDER, generation_schema
-from patent_reasoning.model.prompt import SYSTEM, render_art, render_claim, render_input
+from patent_reasoning.model.prompt import (
+    SYSTEM,
+    prefix,
+    render_art,
+    render_claim,
+    render_input,
+)
 from patent_reasoning.optim import client
 from patent_reasoning.schema import PRIOR_ART_STATUTES, ExampleInput
 
@@ -163,6 +169,7 @@ class GrammarPredict(dspy.Predict):
         user, schema = kwargs.pop("_user"), kwargs.pop("_schema")
         max_tokens, stage = kwargs.pop("_max_tokens"), kwargs.pop("_stage")
         messages = [{"role": "system", "content": self.signature.instructions},
+                    *kwargs.pop("_shots", ()),
                     {"role": "user", "content": user}]  # fmt: skip
         done = client.current().complete(messages, schema, max_tokens)
         try:
@@ -334,10 +341,12 @@ class ExaminationPipeline(dspy.Module):
 
 
 class SingleCall(dspy.Module):
-    """The whole task in one call, as the fixed-prompt variants do it."""
+    """The whole task in one call, as the fixed-prompt variants do it. ``shots`` are
+    demonstrations (input, output) placed before the example, as the few-shot variant has."""
 
-    def __init__(self, max_tokens: dict[str, int] | None = None):
+    def __init__(self, max_tokens: dict[str, int] | None = None, shots=()):
         super().__init__()
+        self.shots = prefix(shots=shots)[1:]
         self.max_tokens = (MAX_TOKENS | (max_tokens or {}))["single"]
         self.predict = GrammarPredict(Examine.with_instructions(SYSTEM))
 
@@ -346,7 +355,8 @@ class SingleCall(dspy.Module):
         try:
             _, done = self.predict(task=render_input(_shortened(inp)), _user=user,
                                    _schema=generation_schema(inp.limitations),
-                                   _max_tokens=self.max_tokens, _stage="single")  # fmt: skip
+                                   _max_tokens=self.max_tokens, _stage="single",
+                                   _shots=self.shots)  # fmt: skip
         except StageError as e:
             return _prediction(e.completion.text, [e.completion], error=str(e))
         return _prediction(done.text, [done])

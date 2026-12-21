@@ -1,0 +1,30 @@
+# Experiment B through the vLLM server, for latency only (scripts/measure_latency.py): the
+# zero-shot prompt with the five demonstrations of gpu_base_few_shot before each example.
+name: gpu-base-few-shot-server
+seed: 42
+tracking:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: patent-reasoning
+params:
+  model:
+    backend: vllm_server
+    base_url: http://localhost:8000/v1
+    served_name: Qwen/Qwen3-8B
+    id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    max_model_len: 32768
+    cache_path: null
+  program: single
+  max_tokens: {parser: 1024, mapper: 2048, analyzer: 1536, single: 3072}
+  instructions: null
+  shots:
+    - GU8VZQF9PPOPPY5:10
+    - HV6MQ40WPXXIFW4:6
+    - GLP467AEPPOPPY5:15
+    - G291HJC2PPOPPY5:7
+    - I4A5Z69QPXXIFW4:2
+  threads: 64
+  splits_dir: data/processed/splits
+  split: val
+  limit: null
+  out_dir: data/interim/generations/gpu_base_few_shot_server

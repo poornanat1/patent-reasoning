@@ -8,7 +8,7 @@
 - **It also buys far less:** +0.069 macro-F1 over zero-shot on validation, against +0.219 for SFT.
 - **DPO was the worst buy:** 14.3 more GPU hours for −0.018.
 - **The optimized pipeline costs more per claim than the base prompt:** 3 calls, 1.7 times the prompt tokens, twice the latency (6.0 s against 2.8 s).
-- **In batch, the pipeline and the fine-tuned adapter run at the same speed:** 118 and 119 claims a minute. The base model with one call does 163.
+- **In batch, the pipeline and the DPO adapter run at the same speed:** 118 and 119 claims a minute. The base model with one call does 163, and the SFT adapter 145.
 - **The pipeline on the adapter is the slowest and scores worst of the adapter variants:** 10.2 s a claim, 81 claims a minute.
 
 Pipelines:
@@ -57,7 +57,9 @@ One claim at a time, 50 validation claims:
 | Variant | Calls | Prompt tokens | Completion tokens | Seconds, median | Seconds, 95th percentile |
 | --- | --- | --- | --- | --- | --- |
 | Base, one call (zero-shot) | 1 | 2,998 | 254 | 2.8 | 4.1 |
+| Base, few-shot | 1 | 8,804 | 213 | 2.5 | 4.2 |
 | Base, pipeline with GEPA (C) | 3 | 5,100 | 528 | 6.0 | 7.3 |
+| SFT adapter, one call | 1 | 2,998 | 161 | 2.2 | 5.5 |
 | DPO adapter, one call (also the hybrid) | 1 | 2,998 | 331 | 3.8 | 8.2 |
 | DPO adapter, pipeline with GEPA | 3 | 4,941 | 818 | 10.2 | 15.8 |
 
@@ -66,17 +68,21 @@ One claim at a time, 50 validation claims:
 | Variant | Claims per minute | GPU seconds per claim |
 | --- | --- | --- |
 | Base, one call (zero-shot) | 163 | 0.37 |
+| Base, few-shot | 108 | 0.56 |
 | Base, pipeline with GEPA (C) | 118 | 0.51 |
+| SFT adapter, one call | 145 | 0.41 |
 | DPO adapter, one call (also the hybrid) | 119 | 0.51 |
 | DPO adapter, pipeline with GEPA | 81 | 0.74 |
 
-- **The adapter is slower than the base model on the same prompt.** The server applies the LoRA weights at run time, and the adapter writes longer outputs.
+- **SFT is the fastest variant one claim at a time** (2.2 s). It writes the shortest outputs.
+- **DPO is slower than SFT on the same prompt** because its outputs are longer (331 tokens against 161).
+- **Few-shot is quick one at a time and slow in batch.** The server caches the demonstrations, so one claim waits 2.5 s, but a batch does 108 claims a minute against 163 for zero-shot.
 - **The pipeline's three calls cost less than three times one call.** The formal check reads only the claim, not the prior art.
 - **Few-shot is the most expensive prompt:** 8,927 prompt tokens a claim, 2.9 times zero-shot, for +0.013.
 
 ## Limits
 
-- **SFT and few-shot were not timed through the server.** SFT is the same size of adapter as DPO and writes shorter outputs (238 tokens against 382).
+- **SFT and few-shot were timed in a later session** on the same machine, with both adapters loaded in the server. The other rows are from the first session.
 - **One GPU, one session, 50 and 320 claims.** Repeating the same variant moved the median by about 10%.
 - **GPU hours, not dollars.** Multiply by the hourly price of the machine.
 - **Failed runs are not counted:** the first pipeline and its search, and one void search session on the adapter.
