@@ -43,6 +43,16 @@ The models decide from the passages. With the passage text swapped for another a
 
 The validation score with thresholds is cross-validated. On test and OOD, the thresholds were fitted on validation and applied unchanged.
 
+## Demo
+
+Live at https://demo-production-bd5feb9d.up.railway.app. A static frontend for reading the benchmark claim by claim: each variant's decision against the examiner's, with every citation checked against the passages the model saw.
+
+```bash
+cd demo && npm install && npm run dev
+```
+
+See [demo/README.md](demo/README.md).
+
 ## More
 
 - [Design](docs/SPEC.md)
