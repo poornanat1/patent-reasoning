@@ -11,7 +11,15 @@ scripts/optimize_gepa.py, or null for the seed instructions. The task model is a
 vLLM server (scripts/run_gepa.sh starts one), queried from ``threads`` threads. A rerun
 skips examples already written.
 
+Two options run a variant of the config without a config of its own, and write to
+``<out_dir>_<name>``:
+
+- ``--evidence <condition>`` reads the split from ``data/interim/evidence_ablation/<condition>``
+  (scripts/build_evidence_ablation.py);
+- ``--instructions <file> --as <name>`` uses another instructions file.
+
 Usage: python scripts/run_program.py configs/generation/<variant>.yaml [--split val] [--limit N]
+           [--evidence <condition>] [--instructions <file> --as <name>]
 """
 
 import argparse
@@ -34,9 +42,19 @@ def main() -> None:
     parser.add_argument("config")
     parser.add_argument("--split", help="overrides the config's split")
     parser.add_argument("--limit", type=int, help="first N examples only (in file order)")
+    parser.add_argument("--evidence", help="an evidence ablation condition")
+    parser.add_argument("--instructions", help="overrides the config's instructions file")
+    parser.add_argument("--as", dest="name", help="output suffix for --instructions")
     args = parser.parse_args()
     cfg = load_config(args.config)
     p = cfg.params
+    if args.evidence:
+        p["splits_dir"] = f"data/interim/evidence_ablation/{args.evidence}"
+        p["out_dir"] += f"_{args.evidence}"
+    if args.instructions:
+        assert args.name, "--instructions needs --as"
+        p["instructions"] = args.instructions
+        p["out_dir"] += f"_{args.name}"
     split = args.split or p["split"]
     limit = args.limit if args.limit is not None else p.get("limit")
     out = Path(p["out_dir"]) / f"{split}.jsonl"

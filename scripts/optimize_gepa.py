@@ -36,18 +36,24 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
     parser.add_argument("--max-metric-calls", type=int, help="overrides the config's budget")
+    parser.add_argument("--seed", type=int, help="another search seed: other train examples "
+                        "and minibatches. Writes to <out_dir>_seed<N>, <instructions>_seed<N>")
     args = parser.parse_args()
     cfg = load_config(args.config)
     p, o = cfg.params, cfg.params["optimize"]
+    seed = cfg.seed if args.seed is None else args.seed
+    if args.seed is not None:
+        o["out_dir"] += f"_seed{seed}"
+        o["instructions_out"] = o["instructions_out"].replace(".json", f"_seed{seed}.json")
     budget = args.max_metric_calls or o["max_metric_calls"]
     out_dir = Path(o["out_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
 
     train = [Example.model_validate_json(line)
              for line in open(Path(p["splits_dir"]) / "train.jsonl")]  # fmt: skip
-    reflect_on = feedback.balanced_sample(train, o["train_per_class"], cfg.seed)
+    reflect_on = feedback.balanced_sample(train, o["train_per_class"], seed)
     select_on = feedback.balanced_sample(
-        train, o["select_per_class"], cfg.seed + 1,
+        train, o["select_per_class"], seed + 1,
         exclude_applications={e.provenance.application_id for e in reflect_on},
     )  # fmt: skip
     (out_dir / "examples.json").write_text(json.dumps(
@@ -58,7 +64,7 @@ def main() -> None:
     def as_dspy(examples):
         return [dspy.Example(inp=e.input, example=e).with_inputs("inp") for e in examples]
 
-    task = client.from_config(p["model"], seed=cfg.seed)
+    task = client.from_config(p["model"], seed=seed)
     client.configure(task)
     modules.TRACE_PASSAGE_CHARS = o.get("reflection_passage_chars")
     r = dict(o["reflection"])
@@ -68,11 +74,11 @@ def main() -> None:
         metric=feedback.metric, max_metric_calls=budget, reflection_lm=reflection_lm,
         reflection_minibatch_size=o["reflection_minibatch_size"],
         num_threads=o["num_threads"], log_dir=str(out_dir / "gepa"), track_stats=True,
-        seed=cfg.seed,
+        seed=seed,
     )  # fmt: skip
 
     with start_run(cfg, run_name=f"{cfg.name}-optimize"):
-        mlflow.set_tags({"stage": "optimize"})
+        mlflow.set_tags({"stage": "optimize", "search_seed": str(seed)})
         start = time.perf_counter()
         best = gepa.compile(program, trainset=as_dspy(reflect_on), valset=as_dspy(select_on))
         hours = (time.perf_counter() - start) / 3600
