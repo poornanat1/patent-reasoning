@@ -102,7 +102,13 @@ h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
 
 /* ------------------------------------------------------------ home */
 
-.plate { display: block; width: 100%; height: clamp(300px, 52vw, 680px); background: var(--ink); }
+.plate { display: block; width: 100%; height: auto; max-height: min(720px, 80vh); background: var(--ink); }
+.plate-wide { aspect-ratio: 1600 / 760; }
+.plate-narrow { display: none; aspect-ratio: 900 / 820; }
+@media (max-width: 900px) {
+  .plate-wide { display: none; }
+  .plate-narrow { display: block; }
+}
 .spin { animation: turn 240s linear infinite; }
 .spin.back { animation-duration: 90s; animation-direction: reverse; }
 @keyframes turn { to { transform: rotate(360deg); } }
